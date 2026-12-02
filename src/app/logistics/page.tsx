@@ -18,7 +18,10 @@ function LogisticsContent() {
     sectionParam === "integrated-service" || sectionParam === "equipment" ? sectionParam : "infra";
 
   const [activeSection, setActiveSection] = useState(initialSection);
-  const [openService, setOpenService] = useState<ServiceKey | null>(null);
+  const [openServices, setOpenServices] = useState<ServiceKey[]>(["forwarding", "warehouse", "transport"]);
+  const toggleService = (key: ServiceKey) => {
+    setOpenServices((prev) => (prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]));
+  };
   const containerRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -387,14 +390,14 @@ function LogisticsContent() {
 
                 <div className="flex flex-col gap-3">
                   {integratedServices.map((svc) => {
-                    const isOpen = openService === svc.key;
+                    const isOpen = openServices.includes(svc.key);
                     return (
                       <div
                         key={svc.key}
                         className="bg-neutral-50 border border-neutral-200/70 rounded-xl overflow-hidden transition-all"
                       >
                         <button
-                          onClick={() => setOpenService(isOpen ? null : svc.key)}
+                          onClick={() => toggleService(svc.key)}
                           className="w-full px-4 md:px-6 py-4 md:py-5 flex items-center justify-between text-left gap-3"
                         >
                           <div className="min-w-0">
