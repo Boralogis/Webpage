@@ -55,7 +55,7 @@ export default function AppleEsqueHome() {
   const familyCompanies = [
     { 
       name: { ko: "보라로지스", en: "Bora Logis" }, 
-      desc: { ko: "국제물류·보세창고 운영", en: "International Logistics & Bonded Warehouse" }, 
+      desc: { ko: "국제물류·보세창고 운영", en: "International Logistics\n& Bonded Warehousing" }, 
       img: "icon_bora_logis.png" 
     },
     { 
@@ -70,7 +70,7 @@ export default function AppleEsqueHome() {
     },
     { 
       name: { ko: "어센틱코리아", en: "Authentic Korea" }, 
-      desc: { ko: "종합무역 · 무역대행", en: "General Trade & Trade Agency" }, 
+      desc: { ko: "종합무역 · 무역대행", en: "Global Sourcing & Trade" }, 
       img: "icon_authentic_korea.png" 
     },
     { 
@@ -194,7 +194,7 @@ export default function AppleEsqueHome() {
                         <h3 className="text-lg md:text-xl font-bold text-neutral-900 mb-0.5 md:mb-1 tracking-tight">
                           {company.name[language]}
                         </h3>
-                        <p className="text-sm text-neutral-500 font-medium md:mb-3 leading-snug md:whitespace-nowrap">
+                        <p className="text-sm text-neutral-500 font-medium md:mb-3 leading-snug whitespace-pre-line">
                           {company.desc[language]}
                         </p>
                       </div>

@@ -82,7 +82,7 @@ export default function ServiceBento({ isHoverEnabled = true }: ServiceBentoProp
             <p className="text-xs sm:text-sm md:text-[15px] text-neutral-700 font-medium leading-relaxed">
               {language === "ko"
                 ? "세계의 벽을 낮추고 가치를 높입니다."
-                : "Lowering borders, elevating value."}
+                : "Lowering barriers, elevating value."}
             </p>
           </div>
 
