@@ -28,7 +28,7 @@ export default function Footer({ minimal = false }: FooterProps) {
               <span className="hidden sm:inline text-neutral-300">|</span>
               <span>
                 {language === "ko"
-                  ? "전남광주통합특별시 광양시 항만8로 18-35 (도이동)"
+                  ? "전남광주통합특별시 광양시 항만8로 18-35"
                   : "18-35, Hangman 8-ro, Gwangyang-si, Jeonnam-Gwangju, Republic of Korea 57772"}
               </span>
               <span className="hidden sm:inline text-neutral-300">|</span>

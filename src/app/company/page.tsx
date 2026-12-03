@@ -147,7 +147,7 @@ const COMPANIES: Company[] = [
       },
       stats: [
         { label: { ko: "사업분야", en: "Business Area" }, value: { ko: "제조업 (기타 기초무기화학 물질, 카본블랙, 물류기기)", en: "Manufacturing (Basic Inorganic Chemicals, Carbon Black, and Logistics Equipment)" } },
-        { label: { ko: "주소", en: "Address" }, value: { ko: "전남광주통합특별시 여수시 진달래길 310-88 (월내동)", en: "310-88, Jindallae-gil, Yeosu-si,\nJeonnam-Gwangju, Republic of Korea" } },
+        { label: { ko: "주소", en: "Address" }, value: { ko: "전남광주통합특별시 여수시 진달래길 310-88", en: "310-88, Jindallae-gil, Yeosu-si,\nJeonnam-Gwangju, Republic of Korea" } },
         { label: { ko: "인증현황", en: "Certifications" }, value: { ko: "ISO45001, ISO14001, ISO9001", en: "ISO45001, ISO14001, ISO9001" } }
       ],
       details: [

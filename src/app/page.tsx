@@ -194,7 +194,7 @@ export default function AppleEsqueHome() {
                         <h3 className="text-lg md:text-xl font-bold text-neutral-900 mb-0.5 md:mb-1 tracking-tight">
                           {company.name[language]}
                         </h3>
-                        <p className="text-sm text-neutral-500 font-medium md:mb-3 leading-snug whitespace-pre-line">
+                        <p className="text-sm text-neutral-500 font-medium md:mb-3 md:min-h-[2.5rem] md:flex md:items-center md:justify-center leading-snug whitespace-pre-line">
                           {company.desc[language]}
                         </p>
                       </div>
