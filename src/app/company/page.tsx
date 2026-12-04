@@ -39,7 +39,7 @@ interface Company {
 const COMPANIES: Company[] = [
   { 
     id: "logis",
-    name: { ko: "보라로지스", en: "Bora Logis" }, 
+    name: { ko: "보라로지스", en: "Bora Logistics" }, 
     desc: { ko: "국제물류 · 보세창고 운영", en: "International Logistics & Bonded Warehouse Operations" }, 
     category: "International Logistics",
     icon: Ship,
@@ -51,7 +51,7 @@ const COMPANIES: Company[] = [
       title: { ko: "WMS 기반 최적의 물류를 설계하는 종합 물류 파트너", en: "Comprehensive Logistics Partner Designing Optimal Logistics Based on WMS" },
       description: {
         ko: "보라로지스는 광양항 자유무역지역 내 물류센터를 전담 운영하는 종합물류 회사입니다.\n부지 52,000평 및 창고 약 2만 평 규모의 현장을 기반으로, 3PL부터 수출입 물류, 국내 유통 물류까지 산업군에 맞는 물류 설계로 전 과정을 유기적으로 연결하여 고객사의 비즈니스 효율을 극대화합니다.",
-        en: "Bora Logis is a comprehensive logistics company directly operating a logistics center in the Gwangyang Port Free Trade Zone.\nEquipped with a 171,900㎡ site and an approximately 66,120㎡ bonded warehouse, we seamlessly connect the entire process from 3PL to import, export and domestic distribution logistics to maximize client business efficiency."
+        en: "Bora Logistics is a comprehensive logistics company directly operating a logistics center in the Gwangyang Port Free Trade Zone.\nEquipped with a 171,900㎡ site and an approximately 66,120㎡ bonded warehouse, we seamlessly connect the entire process from 3PL to import, export and domestic distribution logistics to maximize client business efficiency."
       },
       stats: [
         { label: { ko: "사업분야", en: "Business Area" }, value: { ko: "일반창고업, 보관 및 운영, 국제물류주선업", en: "General Warehousing, Storage & Operations, International Freight Forwarding" } },
@@ -142,7 +142,7 @@ const COMPANIES: Company[] = [
     content: {
       title: { ko: "포장 출하 물류와 물류 기기 개발 및 제작", en: "Packaging, Outbound Logistics and Equipment Manufacturing" },
       description: {
-        ko: "보라로지텍은 제조업 생산라인의 포장 출하 업무를 전문적으로 수행하며,\n여러 제조사들과 파트너십을 맺고 있습니다.\n또한, 물류 창고 공간의 최대 효율을 내기 위해 다양한 물류 기기와 용기들을 자체 개발하여\n제조 역량을 키워 나가고 있습니다.",
+        ko: "보라로지텍은 제조업 생산라인의 포장 출하 업무를 전문적으로 수행하며, 여러 제조사들과 파트너십을 맺고 있습니다. 또한, 물류 창고 공간의 최대 효율을 내기 위해 다양한 물류 기기와 용기들을 자체 개발하여 제조 역량을 키워 나가고 있습니다.",
         en: "Bora Logitech specializes in packaging and outbound operations for manufacturing production lines, partnering with a wide range of manufacturers.\nWe also develop and manufacture custom logistics equipment and containers to maximize warehouse space efficiency and expand our manufacturing capabilities."
       },
       stats: [
@@ -234,7 +234,7 @@ const COMPANIES: Company[] = [
     content: {
       title: { ko: "재생에너지 특수 물류 및 지속가능한 미래 경영", en: "Specialized Logistics for Renewable Energy & Sustainable Management" },
       description: {
-        ko: "RE & UP은 폐자원을 고부가가치 원료로 재탄생시키는 친환경 자원화 기업입니다.",
+        ko: "RE&UP은 폐자원을 고부가가치 원료로 재탄생시키는 친환경 자원화 기업입니다.",
         en: "RE&UP is an eco-friendly resource recovery company that transforms waste resources into high-value raw materials."
       },
       stats: [

@@ -33,7 +33,7 @@ const contactPoints: Record<"logistics" | "trade", ContactPoint[]> = {
   logistics: [
     {
       title: { ko: "운영본부", en: "Operations Headquarters" },
-      subtitle: { ko: "영업 및 견적", en: "Sales & Estimation" },
+      subtitle: { ko: "영업 및 견적", en: "Sales & Quotation" },
       tel: "061-795-8102",
       fax: "061-795-9954",
     },
@@ -44,14 +44,14 @@ const contactPoints: Record<"logistics" | "trade", ContactPoint[]> = {
       fax: "061-795-9954",
     },
     {
-      title: { ko: "경영관리실", en: "Management Admin Office" },
+      title: { ko: "경영관리실", en: "General Administration" },
       subtitle: { ko: "총무·회계", en: "General Affairs & Accounting" },
       tel: "061-795-9957",
       fax: "061-795-9954",
     },
     {
-      title: { ko: "운송팀", en: "Transportation Team" },
-      subtitle: { ko: "셔틀운송 · 화물배차", en: "Shuttle Transport & Dispatch" },
+      title: { ko: "운송팀", en: "Transport Team" },
+      subtitle: { ko: "셔틀운송 · 화물배차", en: "Dispatch & Transport" },
       tel: "061-795-0255",
       fax: "061-791-0255",
     },
@@ -59,7 +59,7 @@ const contactPoints: Record<"logistics" | "trade", ContactPoint[]> = {
   trade: [
     {
       title: { ko: "마케팅 본부", en: "Marketing Headquarters" },
-      subtitle: { ko: "신규 마케팅 기획 · 국제무역", en: "New Marketing Planning & Global Trade" },
+      subtitle: { ko: "신규 마케팅 기획 · 국제무역", en: "Global Sourcing & Trade" },
       tel: "061-724-9954",
       fax: "061-725-9954",
     },
@@ -168,7 +168,7 @@ function ContactContent() {
             {language === "ko" ? (
               <>소중한 문의에 정성을 다해 답변드리겠습니다.<br />하단의 업무별 연락처를 확인하시거나 문의 양식을 작성해 전송해주시기 바랍니다.</>
             ) : (
-              <>We will reply to your inquiries with care.<br />Please check the contact information by department below or fill out the inquiry form.</>
+              <>We will respond to your inquiry promptly.<br />Please check the contact information by department below or fill out the inquiry form.</>
             )}
           </p>
         </div>
@@ -241,13 +241,12 @@ function ContactContent() {
                     {/* Company Input */}
                     <div className="space-y-2">
                       <label className="text-xs font-bold text-neutral-700 block">
-                        {language === "ko" ? "회사명" : "Company Name"} <span className="text-red-500">*</span>
+                        {language === "ko" ? "회사명" : "Company Name"}
                       </label>
                       <div className="relative">
                         <Building2 size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400" />
                         <input
                           type="text"
-                          required
                           value={formData.company}
                           onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                           placeholder={language === "ko" ? "회사명" : "Company Name"}
@@ -281,13 +280,12 @@ function ContactContent() {
                     {/* Phone Input */}
                     <div className="space-y-2">
                       <label className="text-xs font-bold text-neutral-700 block">
-                        {language === "ko" ? "연락처" : "Contact Number"} <span className="text-red-500">*</span>
+                        {language === "ko" ? "연락처" : "Contact Number"}
                       </label>
                       <div className="relative">
                         <Phone size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400" />
                         <input
                           type="tel"
-                          required
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                           placeholder="010-0000-0000"
@@ -321,19 +319,18 @@ function ContactContent() {
                     {/* Message Textarea */}
                     <div className="space-y-2">
                       <label className="text-xs font-bold text-neutral-700 block">
-                        {language === "ko" ? "문의내용" : "Message"} <span className="text-red-500">*</span>
+                        {language === "ko" ? "문의내용" : "Message"}
                       </label>
                       <div className="relative">
                         <MessageSquare size={16} className="absolute left-4 top-4 text-neutral-400" />
                         <textarea
-                          required
                           rows={4}
                           value={formData.message}
                           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                           placeholder={
                             activeTab === "logistics" 
-                              ? (language === "ko" ? "보세보관, 포장, 셔틀운송 등 원하시는 물류 서비스를 기재해 주세요." : "Please describe the logistics services you want, such as bonded storage, packaging, shuttle transport, etc.") 
-                              : (language === "ko" ? "수출입 자원 소싱, 대행업무 관련 상세 사항을 기재해 주세요." : "Please describe the details regarding import/export resource sourcing, agency operations, etc.")
+                              ? (language === "ko" ? "보세보관, 포장, 셔틀운송 등 원하시는 물류 서비스를 기재해 주세요." : "Please describe the logistics services you want, such as bonded storage, packaging, inland transport.") 
+                              : (language === "ko" ? "수출입 자원 소싱, 대행업무 관련 상세 사항을 기재해 주세요." : "Please describe the details regarding import/export sourcing, distribution, and agency services.")
                           }
                           className={`w-full bg-neutral-50 border border-neutral-100 rounded-xl py-3.5 pl-11 pr-4 text-sm font-semibold transition-all outline-none resize-none ${
                             activeTab === "trade" ? "focus:border-[#FF6A00]/30 focus:bg-white" : "focus:border-[#6A0DAD]/30 focus:bg-white"

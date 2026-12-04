@@ -17,7 +17,7 @@ function LogisticsContent() {
   const scrollToSection = (id: string, instant = false) => {
     const el = document.getElementById(id);
     if (!el) return;
-    const offset = 120;
+    const offset = window.innerWidth < 768 ? 108 : 132;
     const top = el.getBoundingClientRect().top + window.scrollY - offset;
     window.scrollTo({ top: Math.max(0, top), behavior: instant ? "instant" : "smooth" });
     setActiveSection(id);
@@ -34,7 +34,11 @@ function LogisticsContent() {
   useEffect(() => {
     const ids = ["infra", "integrated-service", "equipment"];
     const onScroll = () => {
-      const scrollPos = window.scrollY + 180;
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 20) {
+        setActiveSection(ids[ids.length - 1]);
+        return;
+      }
+      const scrollPos = window.scrollY + window.innerHeight * 0.45;
       for (let i = ids.length - 1; i >= 0; i--) {
         const el = document.getElementById(ids[i]);
         if (el && el.offsetTop <= scrollPos) {
@@ -114,114 +118,114 @@ function LogisticsContent() {
     summary: string;
     items: Array<{ name: string; detail: string }>;
   }> = [
-    {
-      key: "forwarding",
-      title: language === "ko" ? "포워딩, 통관, 검역" : "Forwarding, Customs & Quarantine",
-      summary:
-        language === "ko"
-          ? "최적의 스케줄과 운임 제안부터 신속·정확한 수출입 통관·검역 대행까지 원스톱으로 지원합니다."
-          : "One-stop support from optimal schedule and freight proposals to prompt, accurate customs and quarantine clearance.",
-      items: [
-        {
-          name: language === "ko" ? "글로벌 포워딩" : "Global Forwarding",
-          detail:
-            language === "ko"
-              ? "화물 특성에 맞는 최적의 해상·항공 스케줄과 경쟁력 있는 운임을 제안합니다."
-              : "Proposing optimal sea and air schedules and competitive freight rates tailored to cargo characteristics.",
-        },
-        {
-          name: language === "ko" ? "수출입 통관·검역" : "Customs & Quarantine",
-          detail:
-            language === "ko"
-              ? "복잡한 관세 행정과 동식물 검역 절차를 신속하고 정확하게 대행합니다."
-              : "Handling complex customs administration and quarantine procedures promptly and accurately.",
-        },
-      ],
-    },
-    {
-      key: "warehouse",
-      title: language === "ko" ? "수출입 물류창고 운영" : "Import & Export Warehouse Operations",
-      summary:
-        language === "ko"
-          ? "WMS 실시간 재고 관리로 3PL 및 수출입 물류 전반을 위탁 운영하며, 제조 원자재부터 부자재까지 적시 공급망을 제공합니다."
-          : "3PL and import/export logistics operations with real-time WMS inventory management.",
-      items: [
-        {
-          name: language === "ko" ? "상·하차 / 입·출고" : "Inbound & Outbound Operations",
-          detail:
-            language === "ko"
-              ? "적재·하역 작업 수행, 컨테이너라이싱 등"
-              : "Loading/unloading operations and containerizing",
-        },
-        {
-          name: language === "ko" ? "검수" : "Inspection",
-          detail:
-            language === "ko"
-              ? "입출고 시 수량·품질 점검, 불량·오배송 방지"
-              : "Quantity/quality checks to prevent defects and misdelivery",
-        },
-        {
-          name: language === "ko" ? "보관 / 재고관리" : "Storage / Inventory",
-          detail:
-            language === "ko"
-              ? "적정재고 실현 / 온·습도 관리 / 24시간 CCTV 보안"
-              : "Optimal inventory / temp & humidity control / 24h CCTV security",
-        },
-        {
-          name: language === "ko" ? "부가가치 서비스" : "Value-added Service",
-          detail:
-            language === "ko"
-              ? "조립, 반가공, 소포장, 라벨링 등"
-              : "Assembly, semi-processing, small packaging, labeling",
-        },
-        {
-          name: language === "ko" ? "자동화 창고 운영" : "Automated Warehouse",
-          detail:
-            language === "ko"
-              ? "로보틱스, 자동화관리 시스템 운영"
-              : "Robotics and automated management system operations",
-        },
-      ],
-    },
-    {
-      key: "transport",
-      title: language === "ko" ? "운송 서비스" : "Transport Service",
-      summary:
-        language === "ko"
-          ? "TMS 기반 효율적인 배차 진행과 운송 경로 최적화로 고객사의 물류비 절감을 실현합니다."
-          : "Realizing logistics cost reduction through TMS-based dispatch and route optimization.",
-      items: [
-        {
-          name: language === "ko" ? "셔틀 운송" : "Shuttle Transport",
-          detail:
-            language === "ko"
-              ? "항만 <-> 보세창고 간 전용 셔틀 서비스"
-              : "Dedicated shuttle service between port and bonded warehouse",
-        },
-        {
-          name: language === "ko" ? "컨테이너 운송" : "Container Transport",
-          detail:
-            language === "ko"
-              ? "최적 배차·경로설계로 비용, 시간 절감"
-              : "Cost and time savings via optimal dispatch & routing",
-        },
-        {
-          name: language === "ko" ? "카고 운송" : "Cargo Transport",
-          detail:
-            language === "ko"
-              ? "팔레트 벌크 화물 전용 대형 트럭"
-              : "Heavy-duty trucks dedicated to pallet and bulk cargo",
-        },
-        {
-          name: language === "ko" ? "전국 수배송" : "Nationwide Delivery",
-          detail:
-            language === "ko"
-              ? "전국 간선망과 TMS 연동을 통한\n실시간 위치 추적 및 정시 배송 최적화"
-              : "Real-time tracking and on-time delivery\nvia nationwide trunk network & TMS",
-        },
-      ],
-    },
-  ];
+      {
+        key: "forwarding",
+        title: language === "ko" ? "포워딩, 통관, 검역" : "Forwarding, Customs & Quarantine",
+        summary:
+          language === "ko"
+            ? "최적의 스케줄과 운임 제안부터 신속·정확한 수출입 통관·검역 대행까지 원스톱으로 지원합니다."
+            : "One-stop support from optimal schedule and freight proposals to prompt, accurate customs and quarantine clearance.",
+        items: [
+          {
+            name: language === "ko" ? "글로벌 포워딩" : "Global Forwarding",
+            detail:
+              language === "ko"
+                ? "화물 특성에 맞는 최적의 해상·항공 스케줄과 경쟁력 있는 운임을 제안합니다."
+                : "Proposing optimal sea and air schedules and competitive freight rates tailored to cargo characteristics.",
+          },
+          {
+            name: language === "ko" ? "수출입 통관·검역" : "Customs & Quarantine",
+            detail:
+              language === "ko"
+                ? "복잡한 관세 행정과 동식물 검역 절차를 신속하고 정확하게 대행합니다."
+                : "Handling complex customs administration and quarantine procedures promptly and accurately.",
+          },
+        ],
+      },
+      {
+        key: "warehouse",
+        title: language === "ko" ? "수출입 물류창고 운영" : "Import & Export Warehouse Operations",
+        summary:
+          language === "ko"
+            ? "WMS 실시간 재고 관리로 3PL 및 수출입 물류 전반을 위탁 운영하며, 제조 원자재부터 부자재까지 적시 공급망을 제공합니다."
+            : "3PL and import/export logistics operations with real-time WMS inventory management.",
+        items: [
+          {
+            name: language === "ko" ? "상·하차 / 입·출고" : "Inbound & Outbound Operations",
+            detail:
+              language === "ko"
+                ? "적재·하역 작업 수행, 컨테이너라이징 등"
+                : "Loading/unloading operations and containerizing",
+          },
+          {
+            name: language === "ko" ? "검수" : "Inspection",
+            detail:
+              language === "ko"
+                ? "입출고 시 수량·품질 점검, 불량·오배송 방지"
+                : "Quantity/quality checks to prevent defects and misdelivery",
+          },
+          {
+            name: language === "ko" ? "보관 / 재고관리" : "Storage & Inventory",
+            detail:
+              language === "ko"
+                ? "적정재고 실현 / 온·습도 관리 / 24시간 CCTV 보안"
+                : "Optimal inventory,\ntemp & humidity control,\n24/7 CCTV security",
+          },
+          {
+            name: language === "ko" ? "부가가치 서비스" : "Value-added Service",
+            detail:
+              language === "ko"
+                ? "조립, 반가공, 소포장, 라벨링 등"
+                : "Assembly, semi-processing, small packaging, labeling",
+          },
+          {
+            name: language === "ko" ? "자동화 창고 운영" : "Automated Warehouse",
+            detail:
+              language === "ko"
+                ? "로보틱스, 자동화관리 시스템 운영"
+                : "Robotics and automated management system operations",
+          },
+        ],
+      },
+      {
+        key: "transport",
+        title: language === "ko" ? "운송 서비스" : "Transport Service",
+        summary:
+          language === "ko"
+            ? "TMS 기반 효율적인 배차 진행과 운송 경로 최적화로 고객사의 물류비 절감을 실현합니다."
+            : "Realizing logistics cost reduction through TMS-based dispatch and route optimization.",
+        items: [
+          {
+            name: language === "ko" ? "셔틀 운송" : "Shuttle Transport",
+            detail:
+              language === "ko"
+                ? "항만 <-> 보세창고 간 전용 셔틀 서비스"
+                : "Dedicated shuttle service between port and bonded warehouse",
+          },
+          {
+            name: language === "ko" ? "컨테이너 운송" : "Container Transport",
+            detail:
+              language === "ko"
+                ? "최적 배차·경로설계로 비용, 시간 절감"
+                : "Cost and time savings via optimal dispatch & routing",
+          },
+          {
+            name: language === "ko" ? "카고 운송" : "Cargo Transport",
+            detail:
+              language === "ko"
+                ? "팔레트 벌크 화물 전용 대형 트럭"
+                : "Heavy-duty trucks dedicated to pallet and bulk cargo",
+          },
+          {
+            name: language === "ko" ? "전국 수배송" : "Nationwide Delivery",
+            detail:
+              language === "ko"
+                ? "전국 간선망과 TMS 연동을 통한\n실시간 위치 추적 및 정시 배송 최적화"
+                : "Real-time tracking and on-time delivery\nvia nationwide trunk network & TMS",
+          },
+        ],
+      },
+    ];
 
   const equipmentCards = [
     {
@@ -263,11 +267,10 @@ function LogisticsContent() {
               <button
                 key={tab.id}
                 onClick={() => scrollToSection(tab.id)}
-                className={`px-3 md:px-5 py-1.5 md:py-2 rounded-lg text-xs sm:text-sm font-black transition-all ${
-                  activeSection === tab.id
+                className={`px-3 md:px-5 py-1.5 md:py-2 rounded-lg text-xs sm:text-sm font-black transition-all ${activeSection === tab.id
                     ? "bg-[#6A0DAD] text-white shadow-sm"
                     : "text-neutral-400 hover:text-neutral-800 hover:bg-neutral-50"
-                }`}
+                  }`}
               >
                 {tab.label}
               </button>
@@ -276,172 +279,171 @@ function LogisticsContent() {
         </div>
       </div>
 
-      <main className="flex-1 pt-36 md:pt-44 pb-24 md:pb-36 space-y-36 md:space-y-56">
-        {/* ─── 1. 물류 인프라 ─── */}
-        <section id="infra" className="max-w-[1400px] w-full mx-auto px-6 md:px-10">
-                <div className="mb-5 md:mb-8">
-                  <span className="text-sm md:text-base font-bold text-[#6A0DAD] block mb-1.5">
-                    {language === "ko" ? "물류 사업" : "Logistics Business"}
-                  </span>
-                  <h1 className="text-3xl md:text-5xl font-black tracking-tight text-neutral-900 mb-2 md:mb-3">
-                    {language === "ko" ? "물류 인프라" : "Logistics Infrastructure"}
-                  </h1>
-                  <p className="text-base md:text-lg text-neutral-600 font-medium break-keep">
-                    {language === "ko"
-                      ? "직영 인력·장비 및 창고를 기반으로, 고객사별 최적화된 물류 서비스를 제공합니다."
-                      : "Providing customized logistics services based on in-house staff, equipment, and warehouses."}
-                  </p>
+        <main className="flex-1 pt-48 md:pt-56 pb-32 md:pb-44 space-y-48 md:space-y-72">
+          {/* ─── 1. 물류 인프라 ─── */}
+          <section id="infra" className="max-w-[1400px] w-full mx-auto px-6 md:px-10 min-h-[calc(100vh-132px)]">
+            <div className="mb-5 md:mb-8">
+              <span className="text-sm md:text-base font-bold text-[#6A0DAD] block mb-1.5">
+                {language === "ko" ? "물류 사업" : "Logistics Business"}
+              </span>
+              <h1 className="text-3xl md:text-5xl font-black tracking-tight text-neutral-900 mb-2 md:mb-3">
+                {language === "ko" ? "물류 인프라" : "Logistics Infrastructure"}
+              </h1>
+              <p className="text-base md:text-lg text-neutral-600 font-medium break-keep">
+                {language === "ko"
+                  ? "직영 인력·장비 및 창고를 기반으로, 고객사별 최적화된 물류 서비스를 제공합니다."
+                  : "Providing customized logistics services based on in-house staff, equipment, and warehouses."}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5 md:gap-4">
+              {infraCards.map((card, idx) => (
+                <div
+                  key={idx}
+                  className="group relative aspect-[4/3] rounded-xl overflow-hidden bg-neutral-600 text-white flex flex-col items-center justify-center text-center p-2.5 sm:p-4 transition-all duration-300 hover:brightness-125"
+                >
+                  {card.type === "image" && card.img && (
+                    <>
+                      <img
+                        src={card.img}
+                        alt={card.main}
+                        className="absolute inset-0 w-full h-full object-cover grayscale brightness-50 group-hover:brightness-75 transition-all duration-300"
+                      />
+                      <div className="absolute inset-0 bg-black/35 group-hover:bg-black/20 transition-colors duration-300" />
+                    </>
+                  )}
+
+                  <div className="relative z-10 flex flex-col items-center justify-center gap-1 sm:gap-2">
+                    {card.top && (
+                      <p className="text-sm md:text-base font-medium text-neutral-100 whitespace-pre-line leading-snug break-keep">
+                        {card.top}
+                      </p>
+                    )}
+                    <h3 className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-white whitespace-pre-line leading-tight break-keep">
+                      {card.main}
+                    </h3>
+                    {card.bottom && (
+                      <p className="text-sm md:text-base font-medium text-neutral-100 whitespace-pre-line leading-snug break-keep">
+                        {card.bottom}
+                      </p>
+                    )}
+                  </div>
                 </div>
+              ))}
+            </div>
+          </section>
 
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5 md:gap-4">
-                  {infraCards.map((card, idx) => (
-                    <div
-                      key={idx}
-                      className="group relative aspect-[4/3] rounded-xl overflow-hidden bg-neutral-600 text-white flex flex-col items-center justify-center text-center p-2.5 sm:p-4 transition-all duration-300 hover:brightness-125"
-                    >
-                      {card.type === "image" && card.img && (
-                        <>
-                          <img
-                            src={card.img}
-                            alt={card.main}
-                            className="absolute inset-0 w-full h-full object-cover grayscale brightness-50 group-hover:brightness-75 transition-all duration-300"
-                          />
-                          <div className="absolute inset-0 bg-black/35 group-hover:bg-black/20 transition-colors duration-300" />
-                        </>
-                      )}
+          {/* ─── 2. 통합 물류 서비스 ─── */}
+          <section id="integrated-service" className="max-w-[1400px] w-full mx-auto px-6 md:px-10 min-h-[calc(100vh-132px)]">
+            <div className="mb-5 md:mb-8">
+              <span className="text-sm md:text-base font-bold text-[#6A0DAD] block mb-1.5">
+                {language === "ko" ? "물류 사업" : "Logistics Business"}
+              </span>
+              <h2 className="text-3xl md:text-5xl font-black tracking-tight text-neutral-900 mb-2 md:mb-3">
+                {language === "ko" ? "통합 물류 서비스" : "Integrated Logistics Service"}
+              </h2>
+              <p className="text-base md:text-lg text-neutral-600 font-medium break-keep">
+                {language === "ko"
+                  ? "복잡한 물류를 직영체제로 구축하여 비용과 Lead Time은 줄이고, 안정적인 밸류체인 서비스를 제공합니다."
+                  : "Reducing cost and lead time with direct operations while providing stable value-chain services."}
+              </p>
+            </div>
 
-                      <div className="relative z-10 flex flex-col items-center justify-center gap-1 sm:gap-2">
-                        {card.top && (
-                          <p className="text-sm md:text-base font-medium text-neutral-100 whitespace-pre-line leading-snug break-keep">
-                            {card.top}
-                          </p>
-                        )}
-                        <h3 className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-white whitespace-pre-line leading-tight break-keep">
-                          {card.main}
-                        </h3>
-                        {card.bottom && (
-                          <p className="text-sm md:text-base font-medium text-neutral-100 whitespace-pre-line leading-snug break-keep">
-                            {card.bottom}
-                          </p>
-                        )}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-        </section>
+            <div className="flex flex-col gap-4">
+              {integratedServices.map((svc) => (
+                <div
+                  key={svc.key}
+                  className="bg-neutral-50 border border-neutral-200/70 rounded-xl overflow-hidden"
+                >
+                  <div className="px-4 md:px-6 py-4 md:py-5">
+                    <h3 className="text-xl md:text-2xl font-bold text-neutral-900">
+                      {svc.title}
+                    </h3>
+                    <p className="text-sm md:text-base text-neutral-500 font-medium mt-1 break-keep">
+                      {svc.summary}
+                    </p>
+                  </div>
 
-        {/* ─── 2. 통합 물류 서비스 ─── */}
-        <section id="integrated-service" className="max-w-[1400px] w-full mx-auto px-6 md:px-10">
-                <div className="mb-5 md:mb-8">
-                  <span className="text-sm md:text-base font-bold text-[#6A0DAD] block mb-1.5">
-                    {language === "ko" ? "물류 사업" : "Logistics Business"}
-                  </span>
-                  <h2 className="text-3xl md:text-5xl font-black tracking-tight text-neutral-900 mb-2 md:mb-3">
-                    {language === "ko" ? "통합 물류 서비스" : "Integrated Logistics Service"}
-                  </h2>
-                  <p className="text-base md:text-lg text-neutral-600 font-medium break-keep">
-                    {language === "ko"
-                      ? "복잡한 물류를 직영체제로 구축하여 비용과 Lead Time은 줄이고, 안정적인 밸류체인 서비스를 제공합니다."
-                      : "Reducing cost and lead time with direct operations while providing stable value-chain services."}
-                  </p>
-                </div>
-
-                <div className="flex flex-col gap-4">
-                  {integratedServices.map((svc) => (
-                    <div
-                      key={svc.key}
-                      className="bg-neutral-50 border border-neutral-200/70 rounded-xl overflow-hidden"
-                    >
-                      <div className="px-4 md:px-6 py-4 md:py-5">
-                        <h3 className="text-xl md:text-2xl font-bold text-neutral-900">
-                          {svc.title}
-                        </h3>
-                        <p className="text-sm md:text-base text-neutral-500 font-medium mt-1 break-keep">
-                          {svc.summary}
-                        </p>
-                      </div>
-
-                      <div className="px-4 md:px-6 pb-5 md:pb-6 pt-4 border-t border-neutral-200/60">
-                        {svc.key === "forwarding" ? (
-                          <ul className="space-y-2 text-sm md:text-base text-neutral-700">
-                            {svc.items.map((item, idx) => (
-                              <li key={idx} className="flex items-start gap-2">
-                                <span className="font-bold text-neutral-900">·</span>
-                                <span className="break-keep">
-                                  <strong className="text-neutral-900">{item.name}:</strong> {item.detail}
-                                </span>
-                              </li>
-                            ))}
-                          </ul>
-                        ) : (
+                  <div className="px-4 md:px-6 pb-5 md:pb-6 pt-4 border-t border-neutral-200/60">
+                    {svc.key === "forwarding" ? (
+                      <ul className="space-y-2 text-sm md:text-base text-neutral-700">
+                        {svc.items.map((item, idx) => (
+                          <li key={idx} className="flex items-start gap-2">
+                            <span className="font-bold text-neutral-900">·</span>
+                            <span className="break-keep">
+                              <strong className="text-neutral-900">{item.name}:</strong> {item.detail}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <div
+                        className={`grid gap-2.5 md:gap-3 ${svc.key === "warehouse"
+                            ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5"
+                            : "grid-cols-2 lg:grid-cols-4"
+                          }`}
+                      >
+                        {svc.items.map((item, idx) => (
                           <div
-                            className={`grid gap-2.5 md:gap-3 ${
-                              svc.key === "warehouse"
-                                ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5"
-                                : "grid-cols-2 lg:grid-cols-4"
-                            }`}
+                            key={idx}
+                            className="bg-white border border-neutral-200/70 rounded-xl p-3 md:p-4 text-center flex flex-col items-center justify-center min-h-[96px] md:min-h-[120px]"
                           >
-                            {svc.items.map((item, idx) => (
-                              <div
-                                key={idx}
-                                className="bg-white border border-neutral-200/70 rounded-xl p-3 md:p-4 text-center flex flex-col items-center justify-center min-h-[96px] md:min-h-[120px]"
-                              >
-                                <h4 className="text-sm md:text-base font-bold text-[#6A0DAD] mb-1.5 md:mb-2 break-keep">
-                                  {item.name}
-                                </h4>
-                                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed whitespace-pre-line break-keep">
-                                  {item.detail}
-                                </p>
-                              </div>
-                            ))}
+                            <h4 className="text-sm md:text-base font-bold text-[#6A0DAD] mb-1.5 md:mb-2 break-keep">
+                              {item.name}
+                            </h4>
+                            <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed whitespace-pre-line break-keep">
+                              {item.detail}
+                            </p>
                           </div>
-                        )}
+                        ))}
                       </div>
-                    </div>
-                  ))}
+                    )}
+                  </div>
                 </div>
-              </section>
+              ))}
+            </div>
+          </section>
 
-        {/* ─── 3. 물류기기 개발 및 제작 ─── */}
-        <section id="equipment" className="max-w-[1400px] w-full mx-auto px-6 md:px-10">
-                <div className="mb-6 md:mb-10">
-                  <span className="text-sm md:text-base font-bold text-[#6A0DAD] block mb-1.5">
-                    {language === "ko" ? "물류 사업" : "Logistics Business"}
-                  </span>
-                  <h2 className="text-3xl md:text-5xl font-black tracking-tight text-neutral-900 mb-2 md:mb-3">
-                    {language === "ko" ? "물류기기 개발 및 제작" : "Logistics Equipment Development"}
-                  </h2>
-                  <p className="text-base md:text-lg text-neutral-600 font-medium break-keep">
-                    {language === "ko"
-                      ? "실무 운영 노하우를 바탕으로 최고의 공간 효율을 보장하는 ‘고객 맞춤형 물류기기 및 랙 시스템’을 설계, 제작합니다."
-                      : "Designing and manufacturing custom logistics equipment and rack systems for maximum space efficiency."}
-                  </p>
+          {/* ─── 3. 물류기기 개발 및 제작 ─── */}
+          <section id="equipment" className="max-w-[1400px] w-full mx-auto px-6 md:px-10">
+            <div className="mb-6 md:mb-10">
+              <span className="text-sm md:text-base font-bold text-[#6A0DAD] block mb-1.5">
+                {language === "ko" ? "물류 사업" : "Logistics Business"}
+              </span>
+              <h2 className="text-3xl md:text-5xl font-black tracking-tight text-neutral-900 mb-2 md:mb-3">
+                {language === "ko" ? "물류기기 개발 및 제작" : "Logistics Equipment Development"}
+              </h2>
+              <p className="text-base md:text-lg text-neutral-600 font-medium break-keep">
+                {language === "ko"
+                  ? "실무 운영 노하우를 바탕으로 최고의 공간 효율을 보장하는 ‘고객 맞춤형 물류기기 및 랙 시스템’을 설계, 제작합니다."
+                  : "Designing and manufacturing custom logistics equipment and rack systems for maximum space efficiency."}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 md:gap-5">
+              {equipmentCards.map((card, idx) => (
+                <div
+                  key={idx}
+                  className="bg-neutral-50 border border-neutral-200/70 rounded-xl p-5 md:p-7 flex flex-col justify-between"
+                >
+                  <div>
+                    <span className="text-sm md:text-base font-bold text-[#6A0DAD] block mb-2">
+                      0{idx + 1}
+                    </span>
+                    <h3 className="text-xl md:text-2xl font-bold text-neutral-900 mb-2 md:mb-3 tracking-tight">
+                      {card.title}
+                    </h3>
+                    <p className="text-base md:text-lg text-neutral-600 font-medium leading-relaxed break-keep">
+                      {card.desc}
+                    </p>
+                  </div>
                 </div>
+              ))}
+            </div>
+          </section>
+        </main>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 md:gap-5">
-                  {equipmentCards.map((card, idx) => (
-                    <div
-                      key={idx}
-                      className="bg-neutral-50 border border-neutral-200/70 rounded-xl p-5 md:p-7 flex flex-col justify-between"
-                    >
-                      <div>
-                        <span className="text-sm md:text-base font-bold text-[#6A0DAD] block mb-2">
-                          0{idx + 1}
-                        </span>
-                        <h3 className="text-xl md:text-2xl font-bold text-neutral-900 mb-2 md:mb-3 tracking-tight">
-                          {card.title}
-                        </h3>
-                        <p className="text-base md:text-lg text-neutral-600 font-medium leading-relaxed break-keep">
-                          {card.desc}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </section>
-      </main>
-
-      <Footer />
+        <Footer />
     </div>
   );
 }

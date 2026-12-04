@@ -23,7 +23,7 @@ export default function Footer({ minimal = false }: FooterProps) {
                 <Image src={`${ASSET}/sys_logo_dark.png`} alt="BORA" fill className="object-contain object-left" />
               </div>
               <span className="font-bold text-neutral-700">
-                {language === "ko" ? "(주)보라로지스" : "Bora Logis Co., Ltd."}
+                {language === "ko" ? "(주)보라로지스" : "Bora Logistics Co.,Ltd."}
               </span>
               <span className="hidden sm:inline text-neutral-300">|</span>
               <span>
@@ -32,7 +32,7 @@ export default function Footer({ minimal = false }: FooterProps) {
                   : "18-35, Hangman 8-ro, Gwangyang-si, Jeonnam-Gwangju, Republic of Korea 57772"}
               </span>
               <span className="hidden sm:inline text-neutral-300">|</span>
-              <span>T: 061-795-9951~3</span>
+              <span>{language === "ko" ? "T: 061-795-9951~3" : "T: (+82)61-795-9951~3"}</span>
             </div>
 
             <nav className="flex flex-wrap items-center gap-4 md:gap-6 text-xs font-semibold text-neutral-500">

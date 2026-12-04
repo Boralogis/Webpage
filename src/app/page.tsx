@@ -54,7 +54,7 @@ export default function AppleEsqueHome() {
 
   const familyCompanies = [
     { 
-      name: { ko: "보라로지스", en: "Bora Logis" }, 
+      name: { ko: "보라로지스", en: "Bora Logistics" }, 
       desc: { ko: "국제물류·보세창고 운영", en: "International Logistics\n& Bonded Warehousing" }, 
       img: "icon_bora_logis.png" 
     },
