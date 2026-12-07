@@ -1,0 +1,29 @@
+import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
+import { isAuthenticated } from "@/lib/auth";
+import { getContent, saveContent, SiteContent } from "@/lib/content";
+
+export async function GET() {
+  const data = await getContent();
+  return NextResponse.json(data);
+}
+
+export async function PUT(request: Request) {
+  const authed = await isAuthenticated();
+  if (!authed) {
+    return NextResponse.json({ error: "인증이 필요합니다." }, { status: 401 });
+  }
+
+  try {
+    const body = (await request.json()) as SiteContent;
+    const result = await saveContent(body);
+    revalidatePath("/", "layout");
+    return NextResponse.json({ ok: true, storage: result.storage });
+  } catch (err) {
+    console.error("Failed to save content:", err);
+    return NextResponse.json(
+      { error: "저장 중 오류가 발생했습니다." },
+      { status: 500 }
+    );
+  }
+}

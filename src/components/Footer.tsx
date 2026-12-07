@@ -48,6 +48,11 @@ export default function Footer({ minimal = false }: FooterProps) {
               <Link href="/contact" className="hover:text-neutral-900 transition-colors">
                 {language === "ko" ? "문의하기" : "Contact"}
               </Link>
+              {process.env.NODE_ENV === "development" && (
+                <Link href="/admin" className="text-[#6A0DAD] hover:underline transition-colors">
+                  Admin
+                </Link>
+              )}
             </nav>
           </div>
         )}
