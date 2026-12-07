@@ -5,7 +5,6 @@ import { ArrowRight, ArrowUpRight, ChevronRight, ChevronDown, Menu, Package, Shi
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import LogisticsTradeFlowMain from "@/components/LogisticsTradeFlowMain";
 import ServiceBento from "@/components/ServiceBento";
 
 import Header from "@/components/Header";
