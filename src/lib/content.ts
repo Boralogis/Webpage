@@ -1,12 +1,28 @@
 import { list, put } from "@vercel/blob";
+import { unstable_cache } from "next/cache";
 import fs from "fs/promises";
 import path from "path";
-import defaultContent from "@/data/content.json";
 
-export type SiteContent = typeof defaultContent;
+export interface SiteOverrides {
+  ko: Record<string, string>;
+  en: Record<string, string>;
+}
 
+export interface SiteContent {
+  overrides: SiteOverrides;
+}
+
+export const CONTENT_CACHE_TAG = "site-content";
 const BLOB_PATH = "content.json";
 const LOCAL_PATH = path.join(process.cwd(), "src", "data", "content.json");
+
+function normalizeOverrides(raw: unknown): SiteOverrides {
+  const obj = raw as { ko?: Record<string, string>; en?: Record<string, string> } | undefined;
+  return {
+    ko: obj && typeof obj.ko === "object" && obj.ko ? obj.ko : {},
+    en: obj && typeof obj.en === "object" && obj.en ? obj.en : {},
+  };
+}
 
 export async function getContent(): Promise<SiteContent> {
   if (process.env.BLOB_READ_WRITE_TOKEN) {
@@ -14,9 +30,12 @@ export async function getContent(): Promise<SiteContent> {
       const { blobs } = await list({ prefix: BLOB_PATH, limit: 1 });
       const match = blobs.find((b) => b.pathname === BLOB_PATH);
       if (match) {
-        const res = await fetch(match.url, { cache: "no-store" });
+        const res = await fetch(`${match.url}?t=${Date.now()}`, {
+          cache: "no-store",
+        });
         if (res.ok) {
-          return (await res.json()) as SiteContent;
+          const parsed = await res.json();
+          return { overrides: normalizeOverrides(parsed?.overrides) };
         }
       }
     } catch (err) {
@@ -26,18 +45,31 @@ export async function getContent(): Promise<SiteContent> {
 
   try {
     const raw = await fs.readFile(LOCAL_PATH, "utf-8");
-    return JSON.parse(raw) as SiteContent;
+    const parsed = JSON.parse(raw);
+    return { overrides: normalizeOverrides(parsed?.overrides) };
   } catch {
-    return defaultContent;
+    return { overrides: { ko: {}, en: {} } };
   }
 }
 
-export async function saveContent(data: SiteContent): Promise<{ storage: "blob" | "local" }> {
-  const json = JSON.stringify(data, null, 2);
+export const getCachedContent = unstable_cache(
+  async () => getContent(),
+  ["site-content-v2"],
+  { tags: [CONTENT_CACHE_TAG], revalidate: 60 }
+);
+
+export async function saveContent(
+  data: SiteContent
+): Promise<{ storage: "blob" | "local" }> {
+  const normalized: SiteContent = {
+    overrides: normalizeOverrides(data?.overrides),
+  };
+  const json = JSON.stringify(normalized, null, 2);
 
   if (process.env.BLOB_READ_WRITE_TOKEN) {
     await put(BLOB_PATH, json, {
       access: "public",
+      addRandomSuffix: false,
       allowOverwrite: true,
       contentType: "application/json",
     });

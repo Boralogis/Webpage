@@ -5,15 +5,15 @@ import { useSearchParams } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { motion, AnimatePresence } from "framer-motion";
-import { 
-  Phone, 
-  Printer, 
-  User, 
-  Building2, 
-  Mail, 
-  MessageSquare, 
-  Send, 
-  CheckCircle2, 
+import {
+  Phone,
+  Printer,
+  User,
+  Building2,
+  Mail,
+  MessageSquare,
+  Send,
+  CheckCircle2,
   FileText,
   Building
 } from "lucide-react";
@@ -108,7 +108,7 @@ function ContactContent() {
       alert(language === "ko" ? "필수 항목을 모두 채워주시고 개인정보 수집에 동의해주세요." : "Please fill in all required fields and agree to the privacy policy.");
       return;
     }
-    
+
     setIsSubmitting(true);
     // Simulate submission
     setTimeout(() => {
@@ -130,7 +130,7 @@ function ContactContent() {
       <Header />
 
       {/* ─── Sticky Sub-Navigation Bar as Tab Switcher ─── */}
-      <div className="sticky top-[56px] md:top-[68px] z-40 bg-white border-b border-neutral-100 py-2.5 shadow-sm transition-all mt-[60px] md:mt-[72px]">
+      <div data-bora-no-edit="true" className="sticky top-[56px] md:top-[68px] z-40 bg-white border-b border-neutral-100 py-2.5 shadow-sm transition-all mt-[60px] md:mt-[72px]">
         <div className="max-w-[1300px] mx-auto px-6 md:px-10 flex justify-center overflow-x-auto scrollbar-none">
           <div className="flex gap-2 sm:gap-4 md:gap-6 whitespace-nowrap">
             {[
@@ -140,13 +140,12 @@ function ContactContent() {
               <button
                 key={tab.id}
                 onClick={() => handleTabChange(tab.id as "logistics" | "trade")}
-                className={`px-6 py-2.5 rounded-full text-xs sm:text-sm font-black transition-all ${
-                  activeTab === tab.id
+                className={`px-6 py-2.5 rounded-full text-xs sm:text-sm font-black transition-all ${activeTab === tab.id
                     ? tab.id === "trade"
                       ? "bg-[#FF6A00] text-white shadow-lg shadow-[#FF6A00]/15"
                       : "bg-[#6A0DAD] text-white shadow-lg shadow-[#6A0DAD]/15"
                     : "text-neutral-400 hover:text-neutral-800 hover:bg-neutral-50"
-                }`}
+                  }`}
               >
                 {tab.label}
               </button>
@@ -160,24 +159,22 @@ function ContactContent() {
         <div className="text-center mb-16 max-w-2xl mx-auto">
           <span className={`font-bold tracking-widest text-sm md:text-base uppercase mb-3 block ${activeTab === "trade" ? "text-[#FF6A00]" : "text-[#6A0DAD]"}`}>Contact Point</span>
           <h1 className="text-3xl md:text-5xl font-black tracking-tight text-neutral-900 mb-4">
-            {activeTab === "logistics" 
+            {activeTab === "logistics"
               ? (language === "ko" ? "물류 서비스 문의" : "Logistics Inquiry")
               : (language === "ko" ? "무역 서비스 문의" : "Trade Inquiry")}
           </h1>
-          <p className="text-base md:text-lg text-neutral-500 font-medium leading-relaxed">
-            {language === "ko" ? (
-              <>소중한 문의에 정성을 다해 답변드리겠습니다.<br />하단의 업무별 연락처를 확인하시거나 문의 양식을 작성해 전송해주시기 바랍니다.</>
-            ) : (
-              <>We will respond to your inquiry promptly.<br />Please check the contact information by department below or fill out the inquiry form.</>
-            )}
+          <p className="text-base md:text-lg text-neutral-500 font-medium leading-relaxed whitespace-pre-line">
+            {language === "ko"
+              ? "소중한 문의에 정성을 다해 답변드리겠습니다.\n하단의 업무별 연락처를 확인하시거나 문의 양식을 작성해 전송해주시기 바랍니다."
+              : "We will respond to your inquiry promptly.\nPlease check the contact information by department below or fill out the inquiry form."}
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          
+
           {/* Left Column: BORA Contact Point Grid */}
           <div className="lg:col-span-6 space-y-8">
-            <div>
+            <div data-bora-no-edit="true">
               <h2 className="text-xl md:text-2xl font-bold text-neutral-950 mb-2 flex items-center gap-2.5">
                 <span className={`w-2.5 h-6 rounded-full inline-block ${activeTab === "trade" ? "bg-[#FF6A00]" : "bg-[#6A0DAD]"}`} />
                 {language === "ko" ? "업무별 연락처" : "Contact Info by Department"}
@@ -221,7 +218,7 @@ function ContactContent() {
           {/* Right Column: Contact Inquiry Form */}
           <div className="lg:col-span-6 bg-white border border-neutral-100 shadow-xl shadow-neutral-100/50 rounded-[40px] p-8 md:p-10 relative overflow-hidden">
             <div className={`absolute top-0 left-0 w-full h-2 ${activeTab === "trade" ? "bg-[#FF6A00]" : "bg-[#6A0DAD]"}`} />
-            
+
             <AnimatePresence mode="wait">
               {!isSubmitted ? (
                 <motion.div
@@ -231,7 +228,7 @@ function ContactContent() {
                   exit={{ opacity: 0, y: -20 }}
                   transition={{ duration: 0.4, ease: APPLE_EASE }}
                 >
-                  <div className="mb-8">
+                  <div data-bora-no-edit="true" className="mb-8">
                     <h3 className="text-xl md:text-2xl font-bold text-neutral-900 mb-2">
                       {language === "ko" ? "문의하기" : "Inquiry"}
                     </h3>
@@ -250,9 +247,8 @@ function ContactContent() {
                           value={formData.company}
                           onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                           placeholder={language === "ko" ? "회사명" : "Company Name"}
-                          className={`w-full bg-neutral-50 border border-neutral-100 rounded-xl py-3.5 pl-11 pr-4 text-sm font-semibold transition-all outline-none ${
-                            activeTab === "trade" ? "focus:border-[#FF6A00]/30 focus:bg-white" : "focus:border-[#6A0DAD]/30 focus:bg-white"
-                          }`}
+                          className={`w-full bg-neutral-50 border border-neutral-100 rounded-xl py-3.5 pl-11 pr-4 text-sm font-semibold transition-all outline-none ${activeTab === "trade" ? "focus:border-[#FF6A00]/30 focus:bg-white" : "focus:border-[#6A0DAD]/30 focus:bg-white"
+                            }`}
                         />
                       </div>
                     </div>
@@ -270,9 +266,8 @@ function ContactContent() {
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                           placeholder={language === "ko" ? "성함, 직책" : "Name, Position"}
-                          className={`w-full bg-neutral-50 border border-neutral-100 rounded-xl py-3.5 pl-11 pr-4 text-sm font-semibold transition-all outline-none ${
-                            activeTab === "trade" ? "focus:border-[#FF6A00]/30 focus:bg-white" : "focus:border-[#6A0DAD]/30 focus:bg-white"
-                          }`}
+                          className={`w-full bg-neutral-50 border border-neutral-100 rounded-xl py-3.5 pl-11 pr-4 text-sm font-semibold transition-all outline-none ${activeTab === "trade" ? "focus:border-[#FF6A00]/30 focus:bg-white" : "focus:border-[#6A0DAD]/30 focus:bg-white"
+                            }`}
                         />
                       </div>
                     </div>
@@ -289,9 +284,8 @@ function ContactContent() {
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                           placeholder="010-0000-0000"
-                          className={`w-full bg-neutral-50 border border-neutral-100 rounded-xl py-3.5 pl-11 pr-4 text-sm font-semibold transition-all outline-none ${
-                            activeTab === "trade" ? "focus:border-[#FF6A00]/30 focus:bg-white" : "focus:border-[#6A0DAD]/30 focus:bg-white"
-                          }`}
+                          className={`w-full bg-neutral-50 border border-neutral-100 rounded-xl py-3.5 pl-11 pr-4 text-sm font-semibold transition-all outline-none ${activeTab === "trade" ? "focus:border-[#FF6A00]/30 focus:bg-white" : "focus:border-[#6A0DAD]/30 focus:bg-white"
+                            }`}
                         />
                       </div>
                     </div>
@@ -309,9 +303,8 @@ function ContactContent() {
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                           placeholder="example@boralogis.com"
-                          className={`w-full bg-neutral-50 border border-neutral-100 rounded-xl py-3.5 pl-11 pr-4 text-sm font-semibold transition-all outline-none ${
-                            activeTab === "trade" ? "focus:border-[#FF6A00]/30 focus:bg-white" : "focus:border-[#6A0DAD]/30 focus:bg-white"
-                          }`}
+                          className={`w-full bg-neutral-50 border border-neutral-100 rounded-xl py-3.5 pl-11 pr-4 text-sm font-semibold transition-all outline-none ${activeTab === "trade" ? "focus:border-[#FF6A00]/30 focus:bg-white" : "focus:border-[#6A0DAD]/30 focus:bg-white"
+                            }`}
                         />
                       </div>
                     </div>
@@ -328,19 +321,18 @@ function ContactContent() {
                           value={formData.message}
                           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                           placeholder={
-                            activeTab === "logistics" 
-                              ? (language === "ko" ? "보세보관, 포장, 셔틀운송 등 원하시는 물류 서비스를 기재해 주세요." : "Please describe the logistics services you want, such as bonded storage, packaging, inland transport.") 
+                            activeTab === "logistics"
+                              ? (language === "ko" ? "보세보관, 포장, 셔틀운송 등 원하시는 물류 서비스를 기재해 주세요." : "Please describe the logistics services you want, such as bonded storage, packaging, inland transport.")
                               : (language === "ko" ? "수출입 자원 소싱, 대행업무 관련 상세 사항을 기재해 주세요." : "Please describe the details regarding import/export sourcing, distribution, and agency services.")
                           }
-                          className={`w-full bg-neutral-50 border border-neutral-100 rounded-xl py-3.5 pl-11 pr-4 text-sm font-semibold transition-all outline-none resize-none ${
-                            activeTab === "trade" ? "focus:border-[#FF6A00]/30 focus:bg-white" : "focus:border-[#6A0DAD]/30 focus:bg-white"
-                          }`}
+                          className={`w-full bg-neutral-50 border border-neutral-100 rounded-xl py-3.5 pl-11 pr-4 text-sm font-semibold transition-all outline-none resize-none ${activeTab === "trade" ? "focus:border-[#FF6A00]/30 focus:bg-white" : "focus:border-[#6A0DAD]/30 focus:bg-white"
+                            }`}
                         />
                       </div>
                     </div>
 
                     {/* Agreement Checkbox */}
-                    <label className="flex items-start gap-3 cursor-pointer select-none">
+                    <label data-bora-no-edit="true" className="flex items-start gap-3 cursor-pointer select-none">
                       <input
                         type="checkbox"
                         checked={formData.agree}
@@ -355,12 +347,12 @@ function ContactContent() {
                     {/* Submit Button */}
                     <button
                       type="submit"
+                      data-bora-no-edit="true"
                       disabled={isSubmitting}
-                      className={`w-full py-4 text-white rounded-2xl text-sm font-black transition-all flex items-center justify-center gap-2 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed group ${
-                        activeTab === "trade"
+                      className={`w-full py-4 text-white rounded-2xl text-sm font-black transition-all flex items-center justify-center gap-2 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed group ${activeTab === "trade"
                           ? "bg-[#FF6A00] hover:bg-[#e05d00] shadow-[#FF6A00]/15"
                           : "bg-[#6A0DAD] hover:bg-[#520a8a] shadow-[#6A0DAD]/15"
-                      }`}
+                        }`}
                     >
                       {isSubmitting ? (
                         <>
@@ -405,11 +397,10 @@ function ContactContent() {
                   </p>
                   <button
                     onClick={() => setIsSubmitted(false)}
-                    className={`px-6 py-3 border rounded-xl text-xs font-bold transition-all ${
-                      activeTab === "trade"
+                    className={`px-6 py-3 border rounded-xl text-xs font-bold transition-all ${activeTab === "trade"
                         ? "border-[#FF6A00]/30 text-[#FF6A00] hover:bg-[#FFF5EF]"
                         : "border-[#6A0DAD]/30 text-[#6A0DAD] hover:bg-[#F3E8FF]"
-                    }`}
+                      }`}
                   >
                     {language === "ko" ? "새 문의 작성하기" : "Write New Inquiry"}
                   </button>

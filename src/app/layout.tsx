@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter, Playfair_Display, Montserrat } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/context/LanguageContext";
+import ContentOverrideLayer from "@/components/ContentOverrideLayer";
+import { getCachedContent } from "@/lib/content";
 
 const inter = Inter({
   variable: "--font-sans",
@@ -24,11 +26,13 @@ export const metadata: Metadata = {
   description: "물류와 무역의 완벽한 연결, 보라(BORA) 플랫폼입니다.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const { overrides } = await getCachedContent();
+
   return (
     <html lang="ko" suppressHydrationWarning>
       <body
@@ -36,6 +40,7 @@ export default function RootLayout({
       >
         <LanguageProvider>
           {children}
+          <ContentOverrideLayer initialOverrides={overrides} />
         </LanguageProvider>
       </body>
     </html>

@@ -27,7 +27,7 @@ export default function AdminLoginPage() {
         setLoading(false);
         return;
       }
-      router.push("/admin");
+      router.push("/bora-cms-9x7k2p");
       router.refresh();
     } catch {
       setError("네트워크 오류가 발생했습니다.");
@@ -36,7 +36,7 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-neutral-50 flex items-center justify-center px-6">
+    <div className="min-h-screen bg-neutral-50 text-neutral-900 flex items-center justify-center px-6">
       <div className="w-full max-w-md bg-white border border-neutral-200 rounded-2xl p-8 shadow-sm">
         <div className="mb-8 text-center">
           <span className="text-xs font-bold tracking-widest uppercase text-[#6A0DAD] block mb-2">
@@ -59,7 +59,7 @@ export default function AdminLoginPage() {
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               placeholder="admin"
-              className="w-full bg-neutral-50 border border-neutral-200 rounded-xl px-4 py-3 text-sm font-medium outline-none focus:border-[#6A0DAD] focus:bg-white transition-colors"
+              className="w-full bg-neutral-50 border border-neutral-200 rounded-xl px-4 py-3 text-sm font-medium text-neutral-900 placeholder:text-neutral-400 outline-none focus:border-[#6A0DAD] focus:bg-white transition-colors"
             />
           </div>
 
@@ -73,7 +73,7 @@ export default function AdminLoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full bg-neutral-50 border border-neutral-200 rounded-xl px-4 py-3 text-sm font-medium outline-none focus:border-[#6A0DAD] focus:bg-white transition-colors"
+              className="w-full bg-neutral-50 border border-neutral-200 rounded-xl px-4 py-3 text-sm font-medium text-neutral-900 placeholder:text-neutral-400 outline-none focus:border-[#6A0DAD] focus:bg-white transition-colors"
             />
           </div>
 

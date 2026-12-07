@@ -50,8 +50,8 @@ const COMPANIES: Company[] = [
     content: {
       title: { ko: "WMS 기반 최적의 물류를 설계하는 종합 물류 파트너", en: "Comprehensive Logistics Partner Designing Optimal Logistics Based on WMS" },
       description: {
-        ko: "보라로지스는 광양항 자유무역지역 내 물류센터를 전담 운영하는 종합물류 회사입니다.\n부지 52,000평 및 창고 약 2만 평 규모의 현장을 기반으로, 3PL부터 수출입 물류, 국내 유통 물류까지 산업군에 맞는 물류 설계로 전 과정을 유기적으로 연결하여 고객사의 비즈니스 효율을 극대화합니다.",
-        en: "Bora Logistics is a comprehensive logistics company directly operating a logistics center in the Gwangyang Port Free Trade Zone.\nEquipped with a 171,900㎡ site and an approximately 66,120㎡ bonded warehouse, we seamlessly connect the entire process from 3PL to import, export and domestic distribution logistics to maximize client business efficiency."
+        ko: "보라로지스는 광양항 자유무역지역 내 물류센터를 전담 운영하는 종합물류 회사입니다. 부지 52,000평 및 창고 약 2만 평 규모의 현장을 기반으로, 3PL부터 수출입 물류, 국내 유통 물류까지 산업군에 맞는 물류 설계로 전 과정을 유기적으로 연결하여 고객사의 비즈니스 효율을 극대화합니다.",
+        en: "Bora Logistics is a comprehensive logistics company directly operating a logistics center in the Gwangyang Port Free Trade Zone. Equipped with a 171,900㎡ site and an approximately 66,120㎡ bonded warehouse, we seamlessly connect the entire process from 3PL to import, export and domestic distribution logistics to maximize client business efficiency."
       },
       stats: [
         { label: { ko: "사업분야", en: "Business Area" }, value: { ko: "일반창고업, 보관 및 운영, 국제물류주선업", en: "General Warehousing, Storage & Operations, International Freight Forwarding" } },
@@ -96,8 +96,8 @@ const COMPANIES: Company[] = [
     content: {
       title: { ko: "TMS 기반 광양항 거점 트레일러 및 카고 전문 운송사", en: "TMS-Based Trailer & Cargo Transport Specialist at Gwangyang Port" },
       description: {
-        ko: "보라트랜스는 광양항을 기반으로 트레일러, 카고 및 특수화물 운송 서비스를 제공합니다.\n세관 규정에 따른 안전한 보세운송을 바탕으로 최적의 경로와 배차를 설계해 물류비용을 절감하며,\n팔레트 및 벌크화물 등 전국 내륙 운송을 수행합니다.",
-        en: "Bora Trans provides trailer, cargo, and special cargo transport services based at Gwangyang Port.\nThrough secure bonded transport complying with customs regulations, we design optimal routing and dispatch to reduce logistics costs, and provide nationwide inland transport for palletized and bulk cargo."
+        ko: "보라트랜스는 광양항을 기반으로 트레일러, 카고 및 특수화물 운송 서비스를 제공합니다. 세관 규정에 따른 안전한 보세운송을 바탕으로 최적의 경로와 배차를 설계해 물류비용을 절감하며, 팔레트 및 벌크화물 등 전국 내륙 운송을 수행합니다.",
+        en: "Bora Trans provides trailer, cargo, and special cargo transport services based at Gwangyang Port. Through secure bonded transport complying with customs regulations, we design optimal routing and dispatch to reduce logistics costs, and provide nationwide inland transport for palletized and bulk cargo."
       },
       stats: [
         { label: { ko: "사업분야", en: "Business Area" }, value: { ko: "트레일러 운송, 카고운송, 기타 특수운송", en: "Trailer, Cargo & Special Transport" } },
@@ -143,7 +143,7 @@ const COMPANIES: Company[] = [
       title: { ko: "포장 출하 물류와 물류 기기 개발 및 제작", en: "Packaging, Outbound Logistics and Equipment Manufacturing" },
       description: {
         ko: "보라로지텍은 제조업 생산라인의 포장 출하 업무를 전문적으로 수행하며, 여러 제조사들과 파트너십을 맺고 있습니다. 또한, 물류 창고 공간의 최대 효율을 내기 위해 다양한 물류 기기와 용기들을 자체 개발하여 제조 역량을 키워 나가고 있습니다.",
-        en: "Bora Logitech specializes in packaging and outbound operations for manufacturing production lines, partnering with a wide range of manufacturers.\nWe also develop and manufacture custom logistics equipment and containers to maximize warehouse space efficiency and expand our manufacturing capabilities."
+        en: "Bora Logitech specializes in packaging and outbound operations for manufacturing production lines, partnering with a wide range of manufacturers. We also develop and manufacture custom logistics equipment and containers to maximize warehouse space efficiency and expand our manufacturing capabilities."
       },
       stats: [
         { label: { ko: "사업분야", en: "Business Area" }, value: { ko: "제조업 (기타 기초무기화학 물질, 카본블랙, 물류기기)", en: "Manufacturing (Basic Inorganic Chemicals, Carbon Black, and Logistics Equipment)" } },
@@ -188,7 +188,7 @@ const COMPANIES: Company[] = [
     content: {
       title: { ko: "물류 인프라 기반의 수출입 솔루션", en: "Import and Export Powered by Logistics Infrastructure" },
       description: {
-        ko: "어센틱코리아는 본질(Authenticity)에 충실한 산업 자재와 장인의 고유성이 담긴 제품을\n수출입·유통하는 무역회사입니다.",
+        ko: "어센틱코리아는 본질(Authenticity)에 충실한 산업 자재와 장인의 고유성이 담긴 제품을 수출입·유통하는 무역회사입니다.",
         en: "Authentic Korea is a trading company that imports, exports, and distributes essential industrial materials and artisanal products defined by genuine craftsmanship."
       },
       stats: [
@@ -301,23 +301,15 @@ function CompanyIntroContent() {
             <h1 className="text-3xl md:text-5xl font-black tracking-tight text-neutral-900 mb-2 md:mb-3">
               About us
             </h1>
-            <p className="text-base md:text-lg text-neutral-600 font-medium leading-relaxed">
-              {language === "ko" ? (
-                <>
-                  수출입 물류 전문 기업으로서 쌓아온 현장 노하우는 보라의 가장 큰 자산입니다.<br className="hidden sm:inline" />
-                  보라의 5개의 네트워크가 유기적으로 움직이며, 물류와 무역을 아우르는 통합 서비스를 완성합니다.
-                </>
-              ) : (
-                <>
-                  The hands-on expertise we have built as an import and export logistics specialist is BORA&apos;s greatest asset.<br className="hidden sm:inline" />
-                  BORA&apos;s five networks operate seamlessly together to deliver integrated services across logistics and trade.
-                </>
-              )}
+            <p className="text-base md:text-lg text-neutral-600 font-medium leading-relaxed whitespace-pre-line">
+              {language === "ko"
+                ? "수출입 물류 전문 기업으로서 쌓아온 현장 노하우는 보라의 가장 큰 자산입니다.\n보라의 5개의 네트워크가 유기적으로 움직이며, 물류와 무역을 아우르는 통합 서비스를 완성합니다."
+                : "The hands-on expertise we have built as an import and export logistics specialist is BORA's greatest asset.\nBORA's five networks operate seamlessly together to deliver integrated services across logistics and trade."}
             </p>
           </div>
 
           {/* Tabs Navigation */}
-          <div className="relative mb-5 md:mb-7 p-1 md:p-1.5 bg-neutral-100 rounded-xl flex shadow-inner border border-white">
+          <div data-bora-no-edit="true" className="relative mb-5 md:mb-7 p-1 md:p-1.5 bg-neutral-100 rounded-xl flex shadow-inner border border-white">
             {COMPANIES.map((company, idx) => (
               <button
                 key={company.id}
@@ -365,8 +357,8 @@ function CompanyIntroContent() {
                         />
                       </div>
                       <div className="min-w-0">
-                        <h3 className="text-xs md:text-sm font-bold tracking-[0.15em] opacity-40 mb-0.5 truncate">{activeCompany.category}</h3>
-                        <h2 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: activeCompany.color }}>{activeCompany.name[language]}</h2>
+                        <h3 className="text-xs md:text-sm font-bold tracking-[0.06em] sm:tracking-[0.15em] leading-snug opacity-40 mb-0.5">{activeCompany.category}</h3>
+                        <h2 data-bora-no-edit="true" className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: activeCompany.color }}>{activeCompany.name[language]}</h2>
                       </div>
                     </div>
 

@@ -7,7 +7,7 @@
 | 별칭 (Remote) | 용도 | 저장소 URL |
 | :--- | :--- | :--- |
 | `origin` | 개발 및 테스트용 | `https://github.com/coducation12/WebDev.git` |
-| `bora` | **실제 도메인 배포용 (Production)** | `https://github.com/Boralogis/Webpage.git` |
+| `bora` | **실제 도메인 배포용 (Production)** | `https://github.com/boralogis2013/Webpage.git` |
 
 ## Push 규칙 (항상 확인 후 실행)
 

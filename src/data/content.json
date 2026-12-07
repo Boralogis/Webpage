@@ -1,32 +1,6 @@
 {
-  "home": {
-    "familyCompaniesTitle": {
-      "ko": "Family Companies",
-      "en": "Family Companies"
-    },
-    "familyCompaniesSubtitle": {
-      "ko": "물류와 무역을 잇는 보라의 핵심 네트워크를 소개합니다.",
-      "en": "Introducing BORA's core network connecting logistics and trade."
-    }
-  },
-  "footer": {
-    "companyName": {
-      "ko": "(주)보라로지스",
-      "en": "Bora Logistics Co.,Ltd."
-    },
-    "address": {
-      "ko": "전남광주통합특별시 광양시 항만8로 18-35",
-      "en": "18-35, Hangman 8-ro, Gwangyang-si, Jeonnam-Gwangju, Republic of Korea 57772"
-    },
-    "tel": {
-      "ko": "T: 061-795-9951~3",
-      "en": "T: (+82)61-795-9951~3"
-    }
-  },
-  "contact": {
-    "notice": {
-      "ko": "소중한 문의에 정성을 다해 답변드리겠습니다.\n하단의 업무별 연락처를 확인하시거나 문의 양식을 작성해 전송해주시기 바랍니다.",
-      "en": "We will respond to your inquiry promptly.\nPlease check the contact information by department below or fill out the inquiry form."
-    }
+  "overrides": {
+    "ko": {},
+    "en": {}
   }
 }

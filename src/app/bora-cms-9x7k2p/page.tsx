@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export default async function AdminPage() {
   const authed = await isAuthenticated();
   if (!authed) {
-    redirect("/admin/login");
+    redirect("/bora-cms-9x7k2p/gate-4m8q");
   }
 
   const initialContent = await getContent();

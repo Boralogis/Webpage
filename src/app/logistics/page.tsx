@@ -72,7 +72,7 @@ function LogisticsContent() {
       main: language === "ko" ? "100% 정규직" : "100% In-House\nStaff",
       bottom:
         language === "ko"
-          ? "직영 인력 중심의 정기 안전\n교육 및 현장 관리"
+          ? "직영 인력 중심의\n정기 안전교육 및 현장 관리"
           : "Regular safety training & on-site\nmanagement",
     },
     {
@@ -256,7 +256,7 @@ function LogisticsContent() {
       <Header />
 
       {/* ─── Sticky Sub-Navigation Bar ─── */}
-      <div className="fixed top-[56px] md:top-[68px] left-0 w-full z-40 bg-white py-2 md:py-2.5 transition-all border-b border-neutral-100 md:border-b-0">
+      <div data-bora-no-edit="true" className="fixed top-[56px] md:top-[68px] left-0 w-full z-40 bg-white py-2 md:py-2.5 transition-all border-b border-neutral-100 md:border-b-0">
         <div className="max-w-[1400px] mx-auto px-6 md:px-10 flex justify-start sm:justify-center overflow-x-auto scrollbar-none">
           <div className="flex gap-1.5 sm:gap-4 md:gap-6 whitespace-nowrap">
             {[
@@ -283,10 +283,10 @@ function LogisticsContent() {
           {/* ─── 1. 물류 인프라 ─── */}
           <section id="infra" className="max-w-[1400px] w-full mx-auto px-6 md:px-10 min-h-[calc(100vh-132px)]">
             <div className="mb-5 md:mb-8">
-              <span className="text-sm md:text-base font-bold text-[#6A0DAD] block mb-1.5">
+              <span data-bora-no-edit="true" className="text-sm md:text-base font-bold text-[#6A0DAD] block mb-1.5">
                 {language === "ko" ? "물류 사업" : "Logistics Business"}
               </span>
-              <h1 className="text-3xl md:text-5xl font-black tracking-tight text-neutral-900 mb-2 md:mb-3">
+              <h1 data-bora-no-edit="true" className="text-3xl md:text-5xl font-black tracking-tight text-neutral-900 mb-2 md:mb-3">
                 {language === "ko" ? "물류 인프라" : "Logistics Infrastructure"}
               </h1>
               <p className="text-base md:text-lg text-neutral-600 font-medium break-keep">
@@ -297,10 +297,22 @@ function LogisticsContent() {
             </div>
 
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5 md:gap-4">
-              {infraCards.map((card, idx) => (
+              {infraCards.map((card, idx) => {
+                const mobileOrderClass =
+                  [
+                    "order-1 lg:order-none",
+                    "order-2 lg:order-none",
+                    "order-4 lg:order-none",
+                    "order-3 lg:order-none",
+                    "order-6 lg:order-none",
+                    "order-5 lg:order-none",
+                    "order-7 lg:order-none",
+                    "order-8 lg:order-none",
+                  ][idx] || "";
+                return (
                 <div
                   key={idx}
-                  className="group relative aspect-[4/3] rounded-xl overflow-hidden bg-neutral-600 text-white flex flex-col items-center justify-center text-center p-2.5 sm:p-4 transition-all duration-300 hover:brightness-125"
+                  className={`${mobileOrderClass} group relative aspect-[4/3] rounded-xl overflow-hidden bg-neutral-600 text-white flex flex-col items-center justify-center text-center p-2.5 sm:p-4 transition-all duration-300 hover:brightness-125`}
                 >
                   {card.type === "image" && card.img && (
                     <>
@@ -315,31 +327,32 @@ function LogisticsContent() {
 
                   <div className="relative z-10 flex flex-col items-center justify-center gap-1 sm:gap-2">
                     {card.top && (
-                      <p className="text-sm md:text-base font-medium text-neutral-100 whitespace-pre-line leading-snug break-keep">
+                      <p className="text-xs sm:text-sm md:text-base font-medium text-neutral-100 whitespace-pre-line leading-snug break-keep">
                         {card.top}
                       </p>
                     )}
-                    <h3 className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-white whitespace-pre-line leading-tight break-keep">
+                    <h3 className="text-lg sm:text-2xl md:text-3xl font-black tracking-tight text-white whitespace-pre-line leading-tight break-keep">
                       {card.main}
                     </h3>
                     {card.bottom && (
-                      <p className="text-sm md:text-base font-medium text-neutral-100 whitespace-pre-line leading-snug break-keep">
+                      <p className="text-xs sm:text-sm md:text-base font-medium text-neutral-100 whitespace-pre-line leading-snug break-keep">
                         {card.bottom}
                       </p>
                     )}
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           </section>
 
           {/* ─── 2. 통합 물류 서비스 ─── */}
           <section id="integrated-service" className="max-w-[1400px] w-full mx-auto px-6 md:px-10 min-h-[calc(100vh-132px)]">
             <div className="mb-5 md:mb-8">
-              <span className="text-sm md:text-base font-bold text-[#6A0DAD] block mb-1.5">
+              <span data-bora-no-edit="true" className="text-sm md:text-base font-bold text-[#6A0DAD] block mb-1.5">
                 {language === "ko" ? "물류 사업" : "Logistics Business"}
               </span>
-              <h2 className="text-3xl md:text-5xl font-black tracking-tight text-neutral-900 mb-2 md:mb-3">
+              <h2 data-bora-no-edit="true" className="text-3xl md:text-5xl font-black tracking-tight text-neutral-900 mb-2 md:mb-3">
                 {language === "ko" ? "통합 물류 서비스" : "Integrated Logistics Service"}
               </h2>
               <p className="text-base md:text-lg text-neutral-600 font-medium break-keep">
@@ -369,9 +382,11 @@ function LogisticsContent() {
                       <ul className="space-y-2 text-sm md:text-base text-neutral-700">
                         {svc.items.map((item, idx) => (
                           <li key={idx} className="flex items-start gap-2">
-                            <span className="font-bold text-neutral-900">·</span>
+                            <span data-bora-no-edit="true" className="font-bold text-neutral-900">·</span>
                             <span className="break-keep">
-                              <strong className="text-neutral-900">{item.name}:</strong> {item.detail}
+                              <strong className="text-neutral-900">{item.name}</strong>
+                              <span data-bora-no-edit="true">: </span>
+                              <span>{item.detail}</span>
                             </span>
                           </li>
                         ))}
@@ -407,10 +422,10 @@ function LogisticsContent() {
           {/* ─── 3. 물류기기 개발 및 제작 ─── */}
           <section id="equipment" className="max-w-[1400px] w-full mx-auto px-6 md:px-10">
             <div className="mb-6 md:mb-10">
-              <span className="text-sm md:text-base font-bold text-[#6A0DAD] block mb-1.5">
+              <span data-bora-no-edit="true" className="text-sm md:text-base font-bold text-[#6A0DAD] block mb-1.5">
                 {language === "ko" ? "물류 사업" : "Logistics Business"}
               </span>
-              <h2 className="text-3xl md:text-5xl font-black tracking-tight text-neutral-900 mb-2 md:mb-3">
+              <h2 data-bora-no-edit="true" className="text-3xl md:text-5xl font-black tracking-tight text-neutral-900 mb-2 md:mb-3">
                 {language === "ko" ? "물류기기 개발 및 제작" : "Logistics Equipment Development"}
               </h2>
               <p className="text-base md:text-lg text-neutral-600 font-medium break-keep">

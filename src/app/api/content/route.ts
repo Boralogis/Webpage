@@ -1,7 +1,12 @@
 import { NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { isAuthenticated } from "@/lib/auth";
-import { getContent, saveContent, SiteContent } from "@/lib/content";
+import {
+  CONTENT_CACHE_TAG,
+  getContent,
+  saveContent,
+  SiteContent,
+} from "@/lib/content";
 
 export async function GET() {
   const data = await getContent();
@@ -17,6 +22,7 @@ export async function PUT(request: Request) {
   try {
     const body = (await request.json()) as SiteContent;
     const result = await saveContent(body);
+    revalidateTag(CONTENT_CACHE_TAG, "max");
     revalidatePath("/", "layout");
     return NextResponse.json({ ok: true, storage: result.storage });
   } catch (err) {

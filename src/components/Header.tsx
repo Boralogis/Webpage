@@ -34,7 +34,7 @@ export default function Header() {
 
   return (
     <>
-      <nav className="fixed top-0 left-0 w-full z-50 bg-white py-3.5 md:py-4 transition-all duration-300">
+      <nav data-bora-header="true" className="fixed top-0 left-0 w-full z-50 bg-white py-3.5 md:py-4 transition-all duration-300">
         <div className="max-w-[1400px] mx-auto px-6 md:px-10 flex justify-between items-center relative">
           
           {/* Left: Mobile Menu Button */}
@@ -159,6 +159,7 @@ export default function Header() {
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
+            data-bora-header="true"
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
