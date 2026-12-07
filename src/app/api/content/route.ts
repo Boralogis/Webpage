@@ -9,6 +9,10 @@ import {
 } from "@/lib/content";
 
 export async function GET() {
+  const authed = await isAuthenticated();
+  if (!authed) {
+    return NextResponse.json({ error: "인증이 필요합니다." }, { status: 401 });
+  }
   const data = await getContent();
   return NextResponse.json(data);
 }

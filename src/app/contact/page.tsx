@@ -102,17 +102,42 @@ function ContactContent() {
     window.history.pushState(null, "", `/contact?type=${tab}`);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.company || !formData.phone || !formData.email || !formData.message || !formData.agree) {
-      alert(language === "ko" ? "필수 항목을 모두 채워주시고 개인정보 수집에 동의해주세요." : "Please fill in all required fields and agree to the privacy policy.");
+    if (!formData.name.trim() || !formData.email.trim() || !formData.agree) {
+      alert(
+        language === "ko"
+          ? "필수 항목(성함 및 직책, 이메일)을 입력하고 개인정보 수집에 동의해 주세요."
+          : "Please fill in the required fields (Name & Position, Email) and agree to the privacy policy."
+      );
       return;
     }
 
     setIsSubmitting(true);
-    // Simulate submission
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: activeTab,
+          name: formData.name,
+          company: formData.company,
+          phone: formData.phone,
+          email: formData.email,
+          message: formData.message,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        alert(
+          data.error ||
+            (language === "ko"
+              ? "문의 접수 중 오류가 발생했습니다."
+              : "Failed to submit inquiry. Please try again.")
+        );
+        return;
+      }
+
       setIsSubmitted(true);
       setFormData({
         name: "",
@@ -122,7 +147,15 @@ function ContactContent() {
         message: "",
         agree: false,
       });
-    }, 1500);
+    } catch {
+      alert(
+        language === "ko"
+          ? "네트워크 오류가 발생했습니다. 잠시 후 다시 시도해 주세요."
+          : "Network error. Please try again later."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
