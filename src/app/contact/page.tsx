@@ -426,18 +426,10 @@ function ContactContent() {
                   <h3 className="text-2xl font-black text-neutral-900 mb-3">
                     {language === "ko" ? "문의 접수 완료" : "Inquiry Submitted"}
                   </h3>
-                  <p className="text-sm text-neutral-500 font-semibold leading-relaxed max-w-sm mx-auto mb-8">
-                    {language === "ko" ? (
-                      <>
-                        소중한 문의가 성공적으로 접수되었습니다.<br />
-                        기재해 주신 연락처/이메일을 통해 담당 부서에서 신속히 검토 후 영업일 기준 24시간 이내에 친절하게 답변드리겠습니다.
-                      </>
-                    ) : (
-                      <>
-                        Your inquiry has been successfully received.<br />
-                        The responsible department will review it and reply within 24 business hours using the contact number/email provided.
-                      </>
-                    )}
+                  <p className="text-sm text-neutral-500 font-semibold leading-relaxed max-w-sm mx-auto mb-8 whitespace-pre-line">
+                    {language === "ko"
+                      ? "소중한 문의가 성공적으로 접수되었습니다.\n기재해 주신 연락처/이메일을 통해 담당 부서에서 신속히 검토 후 답변드리겠습니다."
+                      : "Your inquiry has been successfully received.\nThe responsible department will review it promptly and reply via the contact information provided."}
                   </p>
                   <button
                     onClick={() => setIsSubmitted(false)}
