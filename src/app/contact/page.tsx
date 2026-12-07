@@ -218,7 +218,7 @@ function ContactContent() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {contactPoints[activeTab].map((dept, idx) => (
                 <motion.div
-                  key={idx}
+                  key={`${activeTab}-${idx}`}
                   initial={{ opacity: 0, y: 15 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}

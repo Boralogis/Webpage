@@ -53,6 +53,7 @@ export async function POST(request: Request) {
       process.env.RECEIVER_EMAIL ||
       smtpUser;
 
+    const shortTag = type === "trade" ? "무역" : "물류";
     const typeLabel = type === "trade" ? "무역 서비스 문의" : "물류 서비스 문의";
     const accentColor = type === "trade" ? "#FF6A00" : "#6A0DAD";
 
@@ -78,7 +79,7 @@ export async function POST(request: Request) {
       from: `"BORA 홈페이지" <${smtpUser}>`,
       to: receiver,
       replyTo: email,
-      subject: `[BORA ${typeLabel}] ${company ? `${company} - ` : ""}${name}님의 문의`,
+      subject: `[${shortTag}] ${company ? `${company} - ` : ""}${name}님의 문의`,
       html: `
         <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden;">
           <div style="background-color: ${accentColor}; color: #ffffff; padding: 24px; text-align: center;">

@@ -67,6 +67,7 @@ export default function ContentOverrideLayer({
   const origByNodeRef = useRef(
     new WeakMap<Text, Partial<Record<"ko" | "en", string>>>()
   );
+  const appliedOverrideRef = useRef(new WeakMap<Text, string>());
 
   useEffect(() => {
     overridesRef.current = initialOverrides;
@@ -94,16 +95,25 @@ export default function ContentOverrideLayer({
       }
 
       const currentVal = textNode.nodeValue?.trim() || "";
-      if (record[lang] === undefined) {
+      const lastApplied = appliedOverrideRef.current.get(textNode);
+
+      // If React updated this text node (e.g. tab switch or language change),
+      // treat the new DOM value as the fresh original instead of reverting it.
+      if (lastApplied === undefined || currentVal !== lastApplied) {
         record[lang] = currentVal;
+        appliedOverrideRef.current.delete(textNode);
       }
 
       const orig = record[lang]!;
       const replacement = map[orig];
-      if (replacement !== undefined && currentVal !== replacement) {
-        textNode.nodeValue = replacement;
-      } else if (replacement === undefined && currentVal !== orig) {
+      if (replacement !== undefined) {
+        if (currentVal !== replacement) {
+          textNode.nodeValue = replacement;
+        }
+        appliedOverrideRef.current.set(textNode, replacement);
+      } else if (lastApplied !== undefined && currentVal === lastApplied) {
         textNode.nodeValue = orig;
+        appliedOverrideRef.current.delete(textNode);
       }
     }
   };
@@ -202,30 +212,27 @@ export default function ContentOverrideLayer({
       const elPath = getElementPath(el);
       const currentLang = language;
       const otherLang: "ko" | "en" = currentLang === "ko" ? "en" : "ko";
-      const savedOrigCurrent = origByNodeRef.current.get(textNodes[0])?.[currentLang];
+      const curTextVal = textNodes[0].nodeValue?.trim() || "";
+      const hasApplied = appliedOverrideRef.current.get(textNodes[0]) === curTextVal;
+      const savedOrigCurrent = hasApplied
+        ? origByNodeRef.current.get(textNodes[0])?.[currentLang]
+        : curTextVal;
 
       // Synchronously capture exact original texts for BOTH KO and EN before browser paints (zero flicker)
       pauseOverrideRef.current = true;
-      if (savedOrigCurrent !== undefined) {
+      if (hasApplied && savedOrigCurrent !== undefined) {
         textNodes[0].nodeValue = savedOrigCurrent;
       }
 
       flushSync(() => setLanguage(otherLang));
       const elOther = getElementByPath(elPath);
       const otherNodes = elOther ? getTextNodes(elOther) : [];
-      const origOther =
-        (otherNodes[0] && origByNodeRef.current.get(otherNodes[0])?.[otherLang]) ||
-        otherNodes[0]?.nodeValue?.trim() ||
-        "";
+      const origOther = otherNodes[0]?.nodeValue?.trim() || "";
 
       flushSync(() => setLanguage(currentLang));
       const elCurrent = getElementByPath(elPath);
       const currentNodes = elCurrent ? getTextNodes(elCurrent) : [];
-      const origCurrent =
-        savedOrigCurrent ??
-        (currentNodes[0] && origByNodeRef.current.get(currentNodes[0])?.[currentLang]) ??
-        currentNodes[0]?.nodeValue?.trim() ??
-        "";
+      const origCurrent = savedOrigCurrent || currentNodes[0]?.nodeValue?.trim() || "";
 
       pauseOverrideRef.current = false;
       applyOverrides(currentLang);
