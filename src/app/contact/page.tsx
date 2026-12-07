@@ -2,6 +2,7 @@
 
 import { Suspense, useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
+import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { motion, AnimatePresence } from "framer-motion";
@@ -125,6 +126,7 @@ function ContactContent() {
           phone: formData.phone,
           email: formData.email,
           message: formData.message,
+          agree: formData.agree,
         }),
       });
       const data = await res.json();
@@ -365,17 +367,26 @@ function ContactContent() {
                     </div>
 
                     {/* Agreement Checkbox */}
-                    <label data-bora-no-edit="true" className="flex items-start gap-3 cursor-pointer select-none">
-                      <input
-                        type="checkbox"
-                        checked={formData.agree}
-                        onChange={(e) => setFormData({ ...formData, agree: e.target.checked })}
-                        className={`mt-1 w-4 h-4 rounded border-neutral-300 ${activeTab === "trade" ? "accent-[#FF6A00]" : "accent-[#6A0DAD]"}`}
-                      />
-                      <span className="text-xs text-neutral-500 font-semibold leading-relaxed">
-                        {language === "ko" ? "개인정보 수집 및 이용에 동의합니다. (필수)" : "I agree to the collection and use of personal information. (Required)"}
-                      </span>
-                    </label>
+                    <div data-bora-no-edit="true" className="flex items-start justify-between gap-3">
+                      <label className="flex items-start gap-3 cursor-pointer select-none">
+                        <input
+                          type="checkbox"
+                          checked={formData.agree}
+                          onChange={(e) => setFormData({ ...formData, agree: e.target.checked })}
+                          className={`mt-1 w-4 h-4 rounded border-neutral-300 ${activeTab === "trade" ? "accent-[#FF6A00]" : "accent-[#6A0DAD]"}`}
+                        />
+                        <span className="text-xs text-neutral-500 font-semibold leading-relaxed">
+                          {language === "ko" ? "개인정보 수집 및 이용에 동의합니다. (필수)" : "I agree to the collection and use of personal information. (Required)"}
+                        </span>
+                      </label>
+                      <Link
+                        href="/privacy"
+                        target="_blank"
+                        className="text-xs font-bold text-neutral-400 hover:text-neutral-800 underline whitespace-nowrap pt-0.5"
+                      >
+                        {language === "ko" ? "전문 보기" : "View Policy"}
+                      </Link>
+                    </div>
 
                     {/* Submit Button */}
                     <button

@@ -19,6 +19,14 @@ export async function POST(request: Request) {
     const company = String(body?.company || "").trim();
     const phone = String(body?.phone || "").trim();
     const message = String(body?.message || "").trim();
+    const agree = Boolean(body?.agree);
+
+    if (!agree) {
+      return NextResponse.json(
+        { error: "개인정보 수집 및 이용에 동의해 주세요." },
+        { status: 400 }
+      );
+    }
 
     if (!name || !email) {
       return NextResponse.json(
@@ -56,6 +64,16 @@ export async function POST(request: Request) {
     const shortTag = type === "trade" ? "무역" : "물류";
     const typeLabel = type === "trade" ? "무역 서비스 문의" : "물류 서비스 문의";
     const accentColor = type === "trade" ? "#FF6A00" : "#6A0DAD";
+    const agreedAt = new Date().toLocaleString("ko-KR", {
+      timeZone: "Asia/Seoul",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false,
+    });
 
     const transporter = smtpHost
       ? nodemailer.createTransport({
@@ -108,6 +126,14 @@ export async function POST(request: Request) {
             <div style="background-color: #f9fafb; border-left: 4px solid ${accentColor}; padding: 16px; border-radius: 6px;">
               <p style="margin: 0 0 8px 0; font-weight: bold; color: ${accentColor}; font-size: 13px;">문의 내용</p>
               <p style="margin: 0; white-space: pre-wrap; font-size: 14px;">${escapeHtml(message || "(내용 없음)")}</p>
+            </div>
+            <div style="margin-top: 20px; padding: 14px 16px; background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 12px; color: #475569; line-height: 1.6;">
+              <p style="margin: 0 0 6px 0; font-weight: bold; color: #1e293b;">개인정보 수집 및 이용 동의 내역</p>
+              <p style="margin: 0;">· 동의 여부: <strong>동의함 (필수)</strong></p>
+              <p style="margin: 0;">· 동의 일시: ${escapeHtml(agreedAt)} (KST)</p>
+              <p style="margin: 0;">· 수집 항목: [필수] 성함 및 직책, 이메일 / [선택] 회사명, 연락처, 문의내용</p>
+              <p style="margin: 0;">· 이용 목적: 홈페이지 문의 접수, 상담 및 답변 회신</p>
+              <p style="margin: 0;">· 보유 기간: 목적 달성 후 최대 1년 이내 또는 삭제 요청 시 즉시 파기</p>
             </div>
           </div>
           <div style="background-color: #f9fafb; color: #9ca3af; padding: 14px; text-align: center; font-size: 11px;">

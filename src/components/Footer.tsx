@@ -71,6 +71,13 @@ export default function Footer({ minimal = false }: FooterProps) {
 
         <div className="flex justify-between items-center text-[11px] text-neutral-400 pt-2 border-t border-neutral-100/80">
           <span>© 2026 BORA. All rights reserved.</span>
+          <Link
+            data-bora-no-edit="true"
+            href="/privacy"
+            className="font-semibold text-neutral-500 hover:text-neutral-900 transition-colors"
+          >
+            {language === "ko" ? "개인정보처리방침" : "Privacy Policy"}
+          </Link>
         </div>
       </div>
     </footer>
