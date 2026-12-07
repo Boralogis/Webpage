@@ -15,8 +15,9 @@
   ```bash
   git push origin main
   ```
-- **실제 도메인 배포 시**:
+- **실제 도메인 배포 시** (Vercel 무료 플랜 자동 배포를 위해 `Boralogis` 작성자 사용):
   ```bash
+  git -c user.name="Boralogis" -c user.email="bora9954@boralogis.com" commit --allow-empty -m "Deploy to bora"
   git push bora main
   ```
 
