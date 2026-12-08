@@ -55,7 +55,7 @@ export async function getContent(): Promise<SiteContent> {
 export const getCachedContent = unstable_cache(
   async () => getContent(),
   ["site-content-v2"],
-  { tags: [CONTENT_CACHE_TAG], revalidate: 60 }
+  { tags: [CONTENT_CACHE_TAG], revalidate: false }
 );
 
 export async function saveContent(
@@ -72,6 +72,7 @@ export async function saveContent(
       addRandomSuffix: false,
       allowOverwrite: true,
       contentType: "application/json",
+      cacheControlMaxAge: 0,
     });
     return { storage: "blob" };
   }

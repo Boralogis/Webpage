@@ -26,7 +26,7 @@ export async function PUT(request: Request) {
   try {
     const body = (await request.json()) as SiteContent;
     const result = await saveContent(body);
-    revalidateTag(CONTENT_CACHE_TAG, "max");
+    revalidateTag(CONTENT_CACHE_TAG, { expire: 0 });
     revalidatePath("/", "layout");
     return NextResponse.json({ ok: true, storage: result.storage });
   } catch (err) {
