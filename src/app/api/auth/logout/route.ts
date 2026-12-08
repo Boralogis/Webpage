@@ -8,5 +8,10 @@ export async function POST() {
     path: "/",
     maxAge: 0,
   });
+  response.cookies.set("bora_admin_ui", "", {
+    httpOnly: false,
+    path: "/",
+    maxAge: 0,
+  });
   return response;
 }

@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import { useLanguage } from "@/context/LanguageContext";
 
 const ASSET = "/assets/images/active";
@@ -13,11 +12,10 @@ interface FooterProps {
 
 export default function Footer({ minimal = false }: FooterProps) {
   const { language } = useLanguage();
-  const router = useRouter();
 
   const handleLogoDoubleClick = () => {
     if (typeof window !== "undefined" && window.self === window.top) {
-      router.push("/bora-cms-9x7k2p");
+      window.location.href = "/bora-cms-9x7k2p";
     }
   };
 
@@ -60,11 +58,6 @@ export default function Footer({ minimal = false }: FooterProps) {
               <Link href="/contact" className="hover:text-neutral-900 transition-colors">
                 {language === "ko" ? "문의하기" : "Contact"}
               </Link>
-              {process.env.NODE_ENV === "development" && (
-                <Link href="/bora-cms-9x7k2p" className="text-[#6A0DAD] hover:underline transition-colors">
-                  Admin
-                </Link>
-              )}
             </nav>
           </div>
         )}

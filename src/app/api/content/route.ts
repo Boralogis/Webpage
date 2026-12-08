@@ -24,7 +24,7 @@ export async function PUT(request: Request) {
   }
 
   try {
-    const body = (await request.json()) as SiteContent;
+    const body = (await request.json()) as Partial<SiteContent>;
     const result = await saveContent(body);
     revalidateTag(CONTENT_CACHE_TAG, { expire: 0 });
     revalidatePath("/", "layout");

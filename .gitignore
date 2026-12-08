@@ -57,3 +57,6 @@ dist/
 .env*
 _backup_unused_images/
 desktop.ini
+
+# local banner test uploads
+public/uploads/

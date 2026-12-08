@@ -27,7 +27,7 @@ export default function AdminLoginPage() {
         setLoading(false);
         return;
       }
-      router.push("/bora-cms-9x7k2p");
+      router.push("/");
       router.refresh();
     } catch {
       setError("네트워크 오류가 발생했습니다.");

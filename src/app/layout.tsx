@@ -80,7 +80,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const { overrides } = await getCachedContent();
+  const { overrides, banner } = await getCachedContent();
 
   return (
     <html lang="ko" suppressHydrationWarning>
@@ -89,7 +89,10 @@ export default async function RootLayout({
       >
         <LanguageProvider>
           {children}
-          <ContentOverrideLayer initialOverrides={overrides} />
+          <ContentOverrideLayer
+            initialOverrides={overrides}
+            initialBanner={banner}
+          />
         </LanguageProvider>
       </body>
     </html>

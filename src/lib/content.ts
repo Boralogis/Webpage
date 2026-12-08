@@ -8,9 +8,30 @@ export interface SiteOverrides {
   en: Record<string, string>;
 }
 
+export interface PopupBannerConfig {
+  enabled: boolean;
+  imageUrl: string;
+  title: { ko: string; en: string };
+  description: { ko: string; en: string };
+  linkUrl: string;
+  startDate: string;
+  endDate: string;
+}
+
 export interface SiteContent {
   overrides: SiteOverrides;
+  banner: PopupBannerConfig;
 }
+
+export const DEFAULT_BANNER: PopupBannerConfig = {
+  enabled: false,
+  imageUrl: "",
+  title: { ko: "", en: "" },
+  description: { ko: "", en: "" },
+  linkUrl: "",
+  startDate: "",
+  endDate: "",
+};
 
 export const CONTENT_CACHE_TAG = "site-content";
 const BLOB_PREFIX = "content";
@@ -21,6 +42,25 @@ function normalizeOverrides(raw: unknown): SiteOverrides {
   return {
     ko: obj && typeof obj.ko === "object" && obj.ko ? obj.ko : {},
     en: obj && typeof obj.en === "object" && obj.en ? obj.en : {},
+  };
+}
+
+function normalizeBanner(raw: unknown): PopupBannerConfig {
+  const obj = (raw && typeof raw === "object" ? raw : {}) as Partial<PopupBannerConfig>;
+  return {
+    enabled: Boolean(obj.enabled),
+    imageUrl: typeof obj.imageUrl === "string" ? obj.imageUrl : "",
+    title: {
+      ko: typeof obj.title?.ko === "string" ? obj.title.ko : "",
+      en: typeof obj.title?.en === "string" ? obj.title.en : "",
+    },
+    description: {
+      ko: typeof obj.description?.ko === "string" ? obj.description.ko : "",
+      en: typeof obj.description?.en === "string" ? obj.description.en : "",
+    },
+    linkUrl: typeof obj.linkUrl === "string" ? obj.linkUrl : "",
+    startDate: typeof obj.startDate === "string" ? obj.startDate : "",
+    endDate: typeof obj.endDate === "string" ? obj.endDate : "",
   };
 }
 
@@ -52,10 +92,13 @@ async function readContentDirect(): Promise<SiteContent> {
         )[0];
 
       if (latest) {
-        const res = await fetch(latest.url, { cache: "no-store" });
+        const res = await fetch(latest.url);
         if (res.ok) {
           const parsed = await res.json();
-          return { overrides: normalizeOverrides(parsed?.overrides) };
+          return {
+            overrides: normalizeOverrides(parsed?.overrides),
+            banner: normalizeBanner(parsed?.banner),
+          };
         }
       }
     } catch (err) {
@@ -66,36 +109,45 @@ async function readContentDirect(): Promise<SiteContent> {
   try {
     const raw = await fs.readFile(LOCAL_PATH, "utf-8");
     const parsed = JSON.parse(raw);
-    return { overrides: normalizeOverrides(parsed?.overrides) };
+    return {
+      overrides: normalizeOverrides(parsed?.overrides),
+      banner: normalizeBanner(parsed?.banner),
+    };
   } catch {
-    return { overrides: { ko: {}, en: {} } };
+    return { overrides: { ko: {}, en: {} }, banner: { ...DEFAULT_BANNER } };
   }
 }
 
 export const getCachedContent = unstable_cache(
   async () => getContent(),
-  ["site-content-v3"],
+  ["site-content-v4"],
   { tags: [CONTENT_CACHE_TAG], revalidate: false }
 );
 
 export async function saveContent(
-  data: SiteContent
+  data: Partial<SiteContent>
 ): Promise<{ storage: "blob" | "local" }> {
+  const existing = await readContentDirect();
   const normalized: SiteContent = {
-    overrides: normalizeOverrides(data?.overrides),
+    overrides:
+      data.overrides !== undefined
+        ? normalizeOverrides(data.overrides)
+        : existing.overrides,
+    banner:
+      data.banner !== undefined
+        ? normalizeBanner(data.banner)
+        : existing.banner,
   };
   const json = JSON.stringify(normalized, null, 2);
 
   if (process.env.BLOB_READ_WRITE_TOKEN) {
     const newPath = `content-${Date.now()}.json`;
 
-    // List existing content blobs before creating the new versioned blob
     const { blobs } = await list({ prefix: BLOB_PREFIX });
     const oldUrls = blobs
       .filter((b) => isContentBlob(b.pathname))
       .map((b) => b.url);
 
-    // Write a brand-new URL so Vercel Blob's 60s edge CDN cache is completely bypassed
     await put(newPath, json, {
       access: "public",
       addRandomSuffix: false,
@@ -103,10 +155,19 @@ export async function saveContent(
       cacheControlMaxAge: 60,
     });
 
-    // Clean up older content blobs to keep storage clean
-    if (oldUrls.length > 0) {
-      await del(oldUrls).catch((err) =>
-        console.error("Failed to delete old content blobs:", err)
+    // Clean up old content JSON blobs AND any replaced banner image only after commit succeeds
+    const urlsToDelete = [...oldUrls];
+    if (
+      existing.banner.imageUrl &&
+      existing.banner.imageUrl !== normalized.banner.imageUrl &&
+      existing.banner.imageUrl.includes(".public.blob.vercel-storage.com/")
+    ) {
+      urlsToDelete.push(existing.banner.imageUrl);
+    }
+
+    if (urlsToDelete.length > 0) {
+      await del(urlsToDelete).catch((err) =>
+        console.error("Failed to delete old blobs:", err)
       );
     }
 
@@ -114,5 +175,15 @@ export async function saveContent(
   }
 
   await fs.writeFile(LOCAL_PATH, json, "utf-8");
+
+  if (
+    existing.banner.imageUrl &&
+    existing.banner.imageUrl !== normalized.banner.imageUrl &&
+    existing.banner.imageUrl.startsWith("/uploads/")
+  ) {
+    const oldPath = path.join(process.cwd(), "public", existing.banner.imageUrl);
+    await fs.unlink(oldPath).catch(() => {});
+  }
+
   return { storage: "local" };
 }

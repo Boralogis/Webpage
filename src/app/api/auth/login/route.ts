@@ -31,6 +31,13 @@ export async function POST(request: Request) {
       path: "/",
       maxAge: 60 * 60 * 24,
     });
+    response.cookies.set("bora_admin_ui", "1", {
+      httpOnly: false,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/",
+      maxAge: 60 * 60 * 24,
+    });
     return response;
   } catch {
     return NextResponse.json({ error: "잘못된 요청입니다." }, { status: 400 });
