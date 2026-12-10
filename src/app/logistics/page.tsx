@@ -121,13 +121,10 @@ function LogisticsContent() {
       {
         key: "forwarding",
         title: language === "ko" ? "포워딩, 통관, 검역" : "Forwarding, Customs & Quarantine",
-        summary:
-          language === "ko"
-            ? "최적의 스케줄과 운임 제안부터 신속·정확한 수출입 통관·검역 대행까지 원스톱으로 지원합니다."
-            : "One-stop support from optimal schedule and freight proposals to prompt, accurate customs and quarantine clearance.",
+        summary: "",
         items: [
           {
-            name: language === "ko" ? "글로벌 포워딩" : "Global Forwarding",
+            name: language === "ko" ? "포워딩" : "Forwarding",
             detail:
               language === "ko"
                 ? "화물 특성에 맞는 최적의 해상·항공 스케줄과 경쟁력 있는 운임을 제안합니다."
@@ -372,9 +369,11 @@ function LogisticsContent() {
                     <h3 className="text-xl md:text-2xl font-bold text-neutral-900">
                       {svc.title}
                     </h3>
-                    <p className="text-sm md:text-base text-neutral-500 font-medium mt-1 break-keep">
-                      {svc.summary}
-                    </p>
+                    {svc.summary && (
+                      <p className="text-sm md:text-base text-neutral-500 font-medium mt-1 break-keep">
+                        {svc.summary}
+                      </p>
+                    )}
                   </div>
 
                   <div className="px-4 md:px-6 pb-5 md:pb-6 pt-4 border-t border-neutral-200/60">

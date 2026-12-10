@@ -138,7 +138,7 @@ const COMPANIES: Company[] = [
     iconImg: "icon_bora_logitech.png",
     color: "#86B41D",
     bg: "bg-[#F7FBEA]",
-    image: "company_bora_logitech_v3.jpg",
+    image: "company_bora_logitech_v4.jpg",
     content: {
       title: { ko: "포장 출하 물류와 물류 기기 개발 및 제작", en: "Packaging, Outbound Logistics and Equipment Manufacturing" },
       description: {
